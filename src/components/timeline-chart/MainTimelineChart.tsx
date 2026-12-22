@@ -13,14 +13,14 @@ import {
   ReferenceLine,
 } from "recharts";
 import { Activity, Percent, Layers } from "lucide-react";
-import type { Resolution, TimeSeriesPoint } from "@/lib/types";
+import type { Resolution, TimeSeriesPoint } from "@/types/availability";
 import {
   formatInt,
   formatPct,
   formatShortDate,
   formatSignedPct,
   getStatusConfig,
-} from "./formatters";
+} from "@/utils/formatters";
 
 type ChartViewMode = "stores" | "availability";
 
@@ -61,7 +61,7 @@ function TimelineTooltip({ active, payload }: CustomTooltipProps) {
         <div className="flex items-center justify-between gap-4">
           <span className="text-slate-400 flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-[#FF441F]" />
-            Tiendas visibles:
+            Valor de la métrica:
           </span>
           <span className="font-bold text-white text-sm">
             {formatInt(point.visibleStores)}
@@ -178,7 +178,7 @@ export function MainTimelineChart({
           </div>
           <p className="text-xs text-slate-400 mt-0.5">
             {viewMode === "stores"
-              ? "Comparación directa entre el conteo real de tiendas visibles y la mediana histórica esperada para cada bloque horario en Colombia (GMT-5)."
+              ? "Comparación entre el valor de la métrica de tiendas visibles y la mediana esperada para cada bloque horario en Colombia (GMT-5). Valor de synthetic_monitoring_visible_stores (el CSV no aclara si son tiendas únicas)."
               : "Índice porcentual normalizado contra la curva esperada del día. La línea punteada marca el umbral operativo SLA del 85%."}
           </p>
         </div>
@@ -195,7 +195,7 @@ export function MainTimelineChart({
             }`}
           >
             <Activity className="w-3.5 h-3.5" />
-            Tiendas Visibles vs Línea Base
+            Valor de la Métrica vs Línea Base
           </button>
           <button
             type="button"
@@ -218,7 +218,7 @@ export function MainTimelineChart({
           <>
             <span className="inline-flex items-center gap-1.5">
               <span className="w-3 h-1 rounded-full bg-[#FF441F]" />
-              Tiendas Visibles (Real)
+              Valor de la métrica de tiendas visibles
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="w-3 h-0.5 border-t-2 border-dashed border-[#38BDF8]" />
@@ -319,7 +319,7 @@ export function MainTimelineChart({
                     strokeWidth: 1.5,
                   }}
                   isAnimationActive={!disableAnim}
-                  name="Tiendas Visibles"
+                  name="Valor de la métrica de tiendas visibles"
                 />
               </ComposedChart>
             ) : (

@@ -76,6 +76,8 @@ export interface DailySummaryRecord {
   dayOfWeek: string; // Dom, Lun, Mar...
   isWeekend: boolean;
   isPartialDay: boolean;
+  partialDayNote?: string | null;
+  peerDaysCount?: number;
   firstTime: string; // HH:mm:ss
   lastTime: string; // HH:mm:ss
   observationsCount: number;
@@ -113,6 +115,9 @@ export interface AvailabilityIncidentRecord {
   id: string;
   date: string; // YYYY-MM-DD
   dayOfWeek: string;
+  isWeekend?: boolean;
+  peerDaysUsed?: number;
+  lowBaselineConfidence?: boolean;
   startEpoch: number;
   endEpoch: number;
   troughEpoch: number;
@@ -125,7 +130,8 @@ export interface AvailabilityIncidentRecord {
   troughVisibleStores: number;
   expectedBaselineAtTrough: number;
   estimatedLostStoresAtTrough: number;
-  maxDropVsBaselinePct: number; // e.g. 70.1 means -70.1% below baseline
+  maxDropVsBaselinePct: number; // 5-min block max drop % vs LODO same-day-type baseline
+  maxDrop10sPct?: number; // 10s point max drop % vs LODO baseline
   maxDropVsPrePeakPct: number;
   avgAvailabilityDuringIncidentPct: number;
   recovered: boolean;

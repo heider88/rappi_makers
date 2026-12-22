@@ -15,8 +15,8 @@ import {
   ReferenceLine,
 } from "recharts";
 import { Sun, BarChart3, MousePointerClick } from "lucide-react";
-import type { DailySummaryRecord, DiurnalSlotPoint } from "@/lib/types";
-import { formatInt, formatPct, formatShortDate } from "./formatters";
+import type { DailySummaryRecord, DiurnalSlotPoint } from "@/types/availability";
+import { formatInt, formatPct, formatShortDate } from "@/utils/formatters";
 
 interface SecondaryChartsProps {
   diurnalProfile: DiurnalSlotPoint[];
@@ -91,15 +91,28 @@ function DailyTooltip({ active, payload }: DailyTooltipProps) {
   if (!day) return null;
 
   return (
-    <div className="rounded-xl bg-[#090A0F]/95 backdrop-blur-md border border-white/[0.14] p-3 shadow-2xl min-w-[235px]">
-      <div className="flex items-center justify-between gap-2 pb-1.5 mb-2 border-b border-white/[0.08]">
+    <div className="rounded-xl bg-[#090A0F]/95 backdrop-blur-md border border-white/[0.14] p-3 shadow-2xl min-w-[255px] max-w-[310px]">
+      <div className="flex items-center justify-between gap-2 pb-1.5 mb-2 border-b border-white/[0.08] flex-wrap">
         <span className="font-mono text-xs font-semibold text-white">
           {day.dayOfWeek} {formatShortDate(day.date)}
         </span>
-        <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-slate-300">
-          {day.isWeekend ? "Fin de semana" : "Entre semana"}
-        </span>
+        <div className="flex items-center gap-1">
+          {day.isPartialDay && (
+            <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[#FFB020]/20 border border-[#FFB020]/45 text-[#FFB020] font-semibold">
+              Día parcial (hasta 15:00)
+            </span>
+          )}
+          <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-slate-300">
+            {day.isWeekend ? "Fin de semana" : "Entre semana"}
+          </span>
+        </div>
       </div>
+
+      {day.isPartialDay && (
+        <div className="mb-2 rounded-lg bg-[#FFB020]/12 border border-[#FFB020]/35 px-2.5 py-1.5 font-mono text-[10px] text-[#FFB020] leading-snug">
+          Día parcial (corte 15:00 COT), promedio no comparable con días completos.
+        </div>
+      )}
 
       <div className="space-y-1.5 font-mono text-xs tabular-nums">
         <div className="flex items-center justify-between gap-4">
@@ -115,7 +128,16 @@ function DailyTooltip({ active, payload }: DailyTooltipProps) {
           </span>
         </div>
         <div className="flex items-center justify-between gap-4">
-          <span className="text-slate-400">Pico tiendas ({day.peakTime.slice(0, 5)}):</span>
+          <span className="text-slate-400">Prom. valor métrica:</span>
+          <span className="text-slate-200">
+            {formatInt(day.avgVisibleStores)}
+            {day.isPartialDay ? (
+              <span className="text-[#FFB020] text-[10px] ml-1">(parcial 15:00)</span>
+            ) : null}
+          </span>
+        </div>
+        <div className="flex items-center justify-between gap-4">
+          <span className="text-slate-400">Valor máx. ({day.peakTime.slice(0, 5)}):</span>
           <span className="text-slate-200">{formatInt(day.peakVisibleStores)}</span>
         </div>
         <div className="flex items-center justify-between gap-4">
@@ -133,7 +155,7 @@ function DailyTooltip({ active, payload }: DailyTooltipProps) {
           </span>
         </div>
         <div className="pt-1 border-t border-white/[0.08] flex items-center justify-between gap-4">
-          <span className="text-slate-400">Incidentes del día:</span>
+          <span className="text-slate-400">Caídas anómalas:</span>
           <span
             className={
               day.incidentCount > 0 ? "text-[#FF6B4A] font-bold" : "text-[#00E599]"
@@ -311,21 +333,27 @@ export function SecondaryCharts({
             </span>
           </div>
           <p className="text-xs text-slate-400 mt-1">
-            Disponibilidad relativa promedio (%) y cumplimiento SLA ≥85% por jornada. Las barras ámbar/carmesí señalan días con incidentes.
+            Disponibilidad relativa promedio (%) y cumplimiento SLA ≥85% por jornada.{" "}
+            <span className="text-[#FFB020]">
+              Nota: 2026-02-11 es un día parcial (corte 15:00 COT), promedio no comparable con días completos.
+            </span>
           </p>
 
           <div className="flex flex-wrap items-center gap-3.5 mt-2.5 mb-2 font-mono text-[11px] text-slate-400">
             <span className="inline-flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 rounded-sm bg-[#38BDF8]/80" />
-              Disp. Relativa (Sin inc.)
+              Disp. Relativa (Sin caída)
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 rounded-sm bg-[#FF441F]" />
-              Día con Incidente
+              Día con Caída Anómala
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="w-2.5 h-1 rounded-full bg-[#00E599]" />
               Cumplimiento SLA (%)
+            </span>
+            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#FFB020]/15 border border-[#FFB020]/35 text-[10px] text-[#FFB020]">
+              11 Feb: Día parcial (hasta 15:00)
             </span>
           </div>
         </div>

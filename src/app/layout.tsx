@@ -23,7 +23,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Rappi Telemetry · AI Store Availability Observatory",
   description:
-    "Dashboard analítico e inteligencia conversacional con tool calling para monitoreo histórico de disponibilidad de tiendas en Rappi.",
+    "Dashboard analítico e inteligencia conversacional con tool calling para monitoreo histórico del valor de la métrica de tiendas visibles (synthetic_monitoring_visible_stores) en Rappi.",
 };
 
 export default function RootLayout({

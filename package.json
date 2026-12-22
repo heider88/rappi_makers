@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "prepare-data": "npx tsx scripts/prepare-data.ts",
+    "prepare-data": "npx tsx database/pipeline/prepare-data.ts",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",

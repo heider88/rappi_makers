@@ -5,8 +5,9 @@
 /.next/
 /out/
 
-# Raw CSV dumps (kept locally, cleaned JSON lives in src/data/)
-/data/__MACOSX
+# macOS resource forks if re-extracted into database/raw
+**/__MACOSX
+**/._*
 
 # Production
 /build

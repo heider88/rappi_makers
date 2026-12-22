@@ -1,4 +1,4 @@
-import type { GapType, IncidentSeverity, TimeSeriesPoint } from "@/lib/types";
+import type { GapType, IncidentSeverity, TimeSeriesPoint } from "@/types/availability";
 
 const esCoInt = new Intl.NumberFormat("es-CO", {
   maximumFractionDigits: 0,
@@ -161,7 +161,7 @@ export function getGapTypeConfig(type: GapType): {
       };
     case "overnight_schedule":
       return {
-        label: "Silencio Nocturno Programado",
+        label: "Hueco Nocturno Recurrente",
         badgeClass: "bg-slate-500/15 text-slate-300 border-white/10",
       };
   }

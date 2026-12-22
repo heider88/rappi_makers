@@ -6,18 +6,18 @@ import type {
   AvailabilityIncidentRecord,
   DashboardFilters,
   MetricsApiResponse,
-} from "@/lib/types";
-import { HeaderBar } from "@/components/HeaderBar";
-import { ArchitectureModal } from "@/components/ArchitectureModal";
-import { FilterControlBar } from "@/components/FilterControlBar";
-import { KpiGrid } from "@/components/KpiGrid";
-import { MainTimelineChart } from "@/components/MainTimelineChart";
-import { SecondaryCharts } from "@/components/SecondaryCharts";
-import { DataExplorerTabs } from "@/components/DataExplorerTabs";
+} from "@/types/availability";
+import { HeaderBar } from "@/components/header";
+import { ArchitectureModal } from "@/components/architecture-modal";
+import { FilterControlBar } from "@/components/filters";
+import { KpiGrid } from "@/components/kpis";
+import { MainTimelineChart } from "@/components/timeline-chart";
+import { SecondaryCharts } from "@/components/analytics-charts";
+import { DataExplorerTabs } from "@/components/data-explorer";
 import {
   SemanticChatPanel,
   type ExternalPromptTrigger,
-} from "@/components/SemanticChatPanel";
+} from "@/components/chatbot";
 
 const INITIAL_FILTERS: DashboardFilters = {
   startDate: "2026-02-01",
@@ -178,7 +178,7 @@ export default function ObservatoryPage() {
 
   const handleAskAiAboutIncident = useCallback(
     (inc: AvailabilityIncidentRecord) => {
-      const prompt = `Analiza el incidente ${inc.id} del ${inc.dayOfWeek} ${inc.date} (${inc.startColombia} a ${inc.endColombia} COT), donde las tiendas visibles cayeron hasta ${inc.troughVisibleStores} (-${inc.maxDropVsBaselinePct.toFixed(1)}% vs línea base). ¿Cuántas tiendas se perdieron, cuánto duró y cómo fue su recuperación?`;
+      const prompt = `Analiza la caída anómala ${inc.id} del ${inc.dayOfWeek} ${inc.date} (${inc.startColombia} a ${inc.endColombia} COT), donde el valor de la métrica de tiendas visibles cayó hasta ${inc.troughVisibleStores} (-${inc.maxDropVsBaselinePct.toFixed(1)}% vs línea base). ¿Cuánto bajó el valor de la métrica, cuánto duró y cómo fue su recuperación?`;
       setExternalPrompt({
         id: Date.now(),
         prompt,

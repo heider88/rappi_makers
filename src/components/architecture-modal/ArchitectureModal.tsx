@@ -13,8 +13,8 @@ import {
   CheckCircle2,
   Terminal,
 } from "lucide-react";
-import type { CleanAvailabilityDataset } from "@/lib/types";
-import { formatInt, formatPct } from "./formatters";
+import type { CleanAvailabilityDataset } from "@/types/availability";
+import { formatInt, formatPct } from "@/utils/formatters";
 
 interface ArchitectureModalProps {
   isOpen: boolean;
@@ -103,7 +103,7 @@ export function ArchitectureModal({ isOpen, onClose, meta }: ArchitectureModalPr
           <div>
             <h3 className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-2">
               <Cpu className="w-3.5 h-3.5 text-[#FF441F]" />
-              1. Flujo Arquitectónico Monolítico (Cero Alucinaciones Numéricas)
+              1. Flujo Arquitectónico Monolítico (riesgo reducido: las cifras las calcula el código)
             </h3>
 
             <div className="grid grid-cols-1 md:grid-cols-11 gap-2.5 items-stretch">
@@ -121,7 +121,7 @@ export function ArchitectureModal({ isOpen, onClose, meta }: ArchitectureModalPr
                   </p>
                 </div>
                 <div className="mt-3 pt-2 border-t border-white/[0.06] font-mono text-[10px] text-slate-400">
-                  src/app/page.tsx
+                  src/components/*
                 </div>
               </div>
 
@@ -154,7 +154,7 @@ export function ArchitectureModal({ isOpen, onClose, meta }: ArchitectureModalPr
                   </p>
                 </div>
                 <div className="mt-3 pt-2 border-t border-white/[0.06] font-mono text-[10px] text-slate-400">
-                  src/app/api/*
+                  src/app/api/metrics & chat
                 </div>
               </div>
 
@@ -176,8 +176,8 @@ export function ArchitectureModal({ isOpen, onClose, meta }: ArchitectureModalPr
                     Consultas tipadas sobre los 18 segmentos contiguos de 10s, línea base horaria P50 (`baseline5m`), brechas e incidentes.
                   </p>
                 </div>
-                <div className="mt-3 pt-2 border-t border-white/[0.06] font-mono text-[10px] text-[#00E599]">
-                  queries.ts → availability-clean.json
+                <div className="mt-3 pt-2 border-t border-white/[0.06] font-mono text-[10px] text-[#00E599] break-words">
+                  src/server/query-layer/ → database/clean/availability-clean.json
                 </div>
               </div>
             </div>
@@ -187,7 +187,7 @@ export function ArchitectureModal({ isOpen, onClose, meta }: ArchitectureModalPr
           <div>
             <h3 className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-2">
               <ShieldCheck className="w-3.5 h-3.5 text-[#00E599]" />
-              2. Auditoría del Pipeline ETL & Higienización (`scripts/prepare-data.ts`)
+              2. Auditoría del Pipeline ETL & Higienización (`database/pipeline/prepare-data.ts`)
             </h3>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -253,8 +253,8 @@ export function ArchitectureModal({ isOpen, onClose, meta }: ArchitectureModalPr
                 Disponibilidad Relativa a la Curva Diurna (GMT-5)
               </div>
               <p className="text-xs text-slate-400 leading-relaxed">
-                El número de tiendas visibles sigue un ciclo natural de apertura (~06:10 COT) y cierre (~00:05 COT). Evaluar contra un umbral fijo generaría falsas alarmas cada mañana. Por ello calculamos la{" "}
-                <span className="text-slate-200 font-medium">mediana esperada por bloque de 5 minutos (`baseline5m`)</span> y medimos el cumplimiento SLA cuando las tiendas visibles superan el{" "}
+                El valor de la métrica de tiendas visibles (<code className="text-slate-300">synthetic_monitoring_visible_stores</code>; el CSV no aclara si son tiendas únicas) sigue un ciclo diario de apertura (~06:10 COT) y cierre (~00:05 COT). Evaluar contra un umbral fijo generaría falsas alarmas cada mañana. Por ello calculamos la{" "}
+                <span className="text-slate-200 font-medium">mediana esperada por bloque de 5 minutos (`baseline5m` / LODO)</span> y medimos el cumplimiento SLA cuando el valor de la métrica alcanza al menos el{" "}
                 <span className="font-mono text-[#00E599]">85%</span> de su curva esperada para esa hora.
               </p>
             </div>
@@ -262,12 +262,12 @@ export function ArchitectureModal({ isOpen, onClose, meta }: ArchitectureModalPr
             <div className="rounded-xl bg-[#161924]/80 border border-white/[0.08] p-4">
               <div className="flex items-center gap-2 text-xs font-semibold text-white mb-1.5">
                 <Database className="w-3.5 h-3.5 text-[#FFB020]" />
-                Clasificación de Brechas de Telemetría
+                Clasificación de Huecos y Brechas de Telemetría
               </div>
               <p className="text-xs text-slate-400 leading-relaxed">
                 El conjunto limpio se almacena sin pérdida en{" "}
                 <span className="font-mono text-slate-200">{audit.contiguous10sSegmentsCount} segmentos contiguos de 10s</span>, separando{" "}
-                <span className="font-mono text-slate-200">{audit.scheduledOvernightBlackouts} silencios nocturnos programados</span> (~6h cada madrugada) de{" "}
+                <span className="font-mono text-slate-200">{audit.scheduledOvernightBlackouts} huecos nocturnos recurrentes</span> (~6h cada madrugada entre ~00:06 y ~06:11 COT) de{" "}
                 <span className="font-mono text-[#FFB020]">{audit.unplannedTelemetryGaps} brechas operativas no planificadas</span> (incluyendo la hora faltante de exportación del 08-Feb 19:00 COT).
               </p>
             </div>

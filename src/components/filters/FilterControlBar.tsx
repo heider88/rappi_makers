@@ -18,14 +18,14 @@ import type {
   IncidentSeverity,
   Resolution,
   TimeSlotFilter,
-} from "@/lib/types";
+} from "@/types/availability";
 import {
   extractTimeFromColombiaTs,
   formatInt,
   formatPct,
   formatShortDate,
   getSeverityConfig,
-} from "./formatters";
+} from "@/utils/formatters";
 
 const DEFAULT_DATES = [
   "2026-02-01",
@@ -171,7 +171,7 @@ export function FilterControlBar({
                 : "bg-[#161924] border-white/[0.08] text-slate-300 hover:text-white hover:border-[#FF3B5C]/40"
             }`}
           >
-            🔥 Outage Crítico 10-Feb (Zoom 10s)
+            🔥 Caída anómala 10-Feb (Zoom 10s)
           </button>
 
           <button
@@ -193,7 +193,7 @@ export function FilterControlBar({
                 : "bg-[#161924] border-white/[0.08] text-slate-300 hover:text-white hover:border-[#FFB020]/40"
             }`}
           >
-            ⚡ Caída + Brecha 08-Feb
+            ⚡ Caída anómala + Hueco 08-Feb
           </button>
 
           <button
@@ -215,7 +215,7 @@ export function FilterControlBar({
                 : "bg-[#161924] border-white/[0.08] text-slate-300 hover:text-white hover:border-sky-400/40"
             }`}
           >
-            📉 Degradación Lunes 02-Feb
+            📉 Caída anómala Lunes 02-Feb
           </button>
         </div>
 
@@ -390,7 +390,7 @@ export function FilterControlBar({
             <div className="text-xs min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="font-mono font-semibold text-white">
-                  MODO INSPECCIÓN DE INCIDENTE ({filters.focusIncidentId.toUpperCase()})
+                  MODO INSPECCIÓN DE CAÍDA ANÓMALA ({filters.focusIncidentId.toUpperCase()})
                 </span>
                 {focusedIncident && (
                   <span
@@ -401,6 +401,12 @@ export function FilterControlBar({
                     {getSeverityConfig(focusedIncident.severity).label}
                   </span>
                 )}
+                {focusedIncident &&
+                  (focusedIncident.lowBaselineConfidence || focusedIncident.isWeekend) && (
+                    <span className="px-2 py-0.5 rounded-full bg-[#FFB020]/15 border border-[#FFB020]/40 font-mono text-[10px] text-[#FFB020]">
+                      Muestra fin de semana reducida (solo 2 días comparables en línea base)
+                    </span>
+                  )}
                 {isLoading && (
                   <span className="font-mono text-[11px] text-slate-400">Actualizando…</span>
                 )}
@@ -411,7 +417,7 @@ export function FilterControlBar({
                   {extractTimeFromColombiaTs(focusedIncident.startColombia)} →{" "}
                   {extractTimeFromColombiaTs(focusedIncident.endColombia)} COT · Valle:{" "}
                   <span className="text-[#FF3B5C] font-semibold">
-                    {formatInt(focusedIncident.troughVisibleStores)} tiendas (-
+                    valor métrica {formatInt(focusedIncident.troughVisibleStores)} (-
                     {formatPct(focusedIncident.maxDropVsBaselinePct)})
                   </span>
                 </p>

@@ -9,20 +9,20 @@ import {
   ChevronDown,
   ChevronRight,
   Trash2,
-  Cpu,
+  AlertTriangle,
   Loader2,
 } from "lucide-react";
 import type {
   ChatMessage,
   DashboardFilters,
   ToolExecutionTrace,
-} from "@/lib/types";
+} from "@/types/availability";
 
 const STARTER_PROMPTS = [
-  "¿Cuál fue la caída más grave de disponibilidad y cuántas tiendas visibles se perdieron?",
-  "¿Qué ocurrió el domingo 8 de febrero en la tarde y por qué falta una hora de datos?",
+  "¿Cuál fue la caída anómala más grave y cuánto bajó el valor de la métrica de tiendas visibles?",
+  "¿Qué ocurrió el domingo 8 de febrero en la tarde y qué muestra el hueco de una hora?",
   "Compara el comportamiento entre semana vs fin de semana",
-  "¿Cuál fue el día más estable y cuándo se alcanzó el pico máximo de tiendas?",
+  "¿Cuál fue el día completo más estable y cuándo se alcanzó el valor máximo de la métrica de tiendas visibles?",
 ];
 
 export interface ExternalPromptTrigger {
@@ -186,7 +186,7 @@ export function SemanticChatPanel({
     {
       role: "assistant",
       content:
-        "Hola, soy el **Copiloto Semántico de Disponibilidad de Rappi**. Consulto directamente la capa tipada de telemetría (`67.141` muestras cada `10s`, línea base diurna, brechas e incidentes) mediante **Tool Calling**.\n\nPuedes usar una pregunta sugerida o hacer clic en **Preguntar a IA** sobre cualquier incidente de la tabla.",
+        "Hola, soy el **Copiloto Semántico de Disponibilidad de Rappi**. Consulto directamente la capa tipada de telemetría (`67.141` muestras cada `10s` del valor de la métrica de tiendas visibles, línea base LODO, huecos y caídas anómalas) mediante **Tool Calling** (riesgo reducido: las cifras las calcula el código).\n\nPuedes usar una pregunta sugerida o hacer clic en **Preguntar a IA** sobre cualquier caída anómala de la tabla.",
     },
   ]);
   const [input, setInput] = useState("");
@@ -194,6 +194,7 @@ export function SemanticChatPanel({
   const [engineMode, setEngineMode] = useState<
     "gemini-tool-calling" | "deterministic-fallback" | null
   >(null);
+  const [configuredModel, setConfiguredModel] = useState<string>("gemini-3.8-flash");
   const [modelUsed, setModelUsed] = useState<string>("");
 
   const messagesRef = useRef<ChatMessage[]>(messages);
@@ -205,6 +206,31 @@ export function SemanticChatPanel({
   const isSendingRef = useRef(false);
   const lastHandledPromptIdRef = useRef<number | null>(null);
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    async function checkEngineStatus() {
+      try {
+        const res = await fetch("/api/chat", { method: "GET" });
+        if (!res.ok) return;
+        const status = (await res.json()) as {
+          mode?: "gemini-tool-calling" | "deterministic-fallback";
+          label?: string;
+          configuredModel?: string;
+        };
+        if (!active) return;
+        if (status.mode) setEngineMode(status.mode);
+        if (status.configuredModel) setConfiguredModel(status.configuredModel);
+        if (status.label) setModelUsed(status.label);
+      } catch {
+        // Keep null until first chat request resolves mode
+      }
+    }
+    void checkEngineStatus();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const scrollToBottom = useCallback(() => {
     const el = scrollContainerRef.current;
@@ -251,7 +277,15 @@ export function SemanticChatPanel({
       }
 
       setEngineMode(data.mode ?? null);
-      if (data.modelUsed) setModelUsed(data.modelUsed);
+      if (data.modelUsed) {
+        setModelUsed(data.modelUsed);
+        if (data.mode === "gemini-tool-calling") {
+          const cleanModel = data.modelUsed
+            .replace(/^ai-sdk\/google\s*·\s*/i, "")
+            .trim();
+          if (cleanModel) setConfiguredModel(cleanModel);
+        }
+      }
 
       const assistantMsg: ChatMessage = {
         role: "assistant",
@@ -320,19 +354,19 @@ export function SemanticChatPanel({
             </h2>
             <div className="flex items-center gap-1.5 mt-0.5">
               {engineMode === "gemini-tool-calling" ? (
-                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#00E599]/15 border border-[#00E599]/30 font-mono text-[10px] text-[#00E599]">
-                  <Sparkles className="w-2.5 h-2.5" />
-                  Vercel AI SDK · Gemini Tool Calling
+                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[#00E599]/15 border border-[#00E599]/35 font-mono text-[10px] sm:text-[11px] font-medium text-[#00E599]">
+                  <Sparkles className="w-2.5 h-2.5 shrink-0" />
+                  IA activa · {configuredModel || "gemini-3.8-flash"}
                 </span>
               ) : engineMode === "deterministic-fallback" ? (
-                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-sky-400/15 border border-sky-400/30 font-mono text-[10px] text-sky-300">
-                  <Cpu className="w-2.5 h-2.5" />
-                  Motor Determinístico Local
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#FFB020]/20 border border-[#FFB020]/55 font-mono text-[10px] sm:text-[11px] font-semibold text-[#FFB020] shadow-sm shadow-[#FFB020]/10">
+                  <AlertTriangle className="w-3 h-3 shrink-0 text-[#FFB020]" />
+                  Modo local, sin IA
                 </span>
               ) : (
                 <span className="inline-flex items-center gap-1 font-mono text-[10px] text-slate-400">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#00E599]" />
-                  Vercel AI SDK · Shared Query Layer
+                  <span className="w-1.5 h-1.5 rounded-full bg-slate-400 animate-pulse" />
+                  Verificando motor analítico…
                 </span>
               )}
             </div>

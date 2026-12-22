@@ -2,8 +2,8 @@
 
 import React from "react";
 import { Activity, Cpu, MessageSquareText, Radio } from "lucide-react";
-import type { CleanAvailabilityDataset } from "@/lib/types";
-import { formatInt } from "./formatters";
+import type { CleanAvailabilityDataset } from "@/types/availability";
+import { formatInt } from "@/utils/formatters";
 
 interface HeaderBarProps {
   meta?: CleanAvailabilityDataset["meta"];
@@ -45,12 +45,15 @@ export function HeaderBar({
                 {isLoading ? "Sincronizando…" : `${formatInt(totalClean)} muestras · 11 días`}
               </span>
             </div>
-            <p className="font-mono text-[11px] text-slate-400 truncate mt-0.5">
+            <p
+              className="font-mono text-[11px] text-slate-400 truncate mt-0.5"
+              title="Valor de synthetic_monitoring_visible_stores (el CSV no aclara si son tiendas únicas)"
+            >
+              <span>Valor de </span>
               <span className="text-[#FF6B4A]">synthetic_monitoring_visible_stores</span>
-              <span className="mx-1.5 text-slate-600">·</span>
-              <span>Monitoreo Sintético cada 10s</span>
-              <span className="mx-1.5 text-slate-600 hidden md:inline">·</span>
-              <span className="hidden md:inline text-slate-300">Hora Colombia GMT-5 (01 Feb – 11 Feb 2026)</span>
+              <span className="text-slate-400"> (el CSV no aclara si son tiendas únicas)</span>
+              <span className="mx-1.5 text-slate-600 hidden lg:inline">·</span>
+              <span className="hidden lg:inline text-slate-300">Cada 10s · GMT-5 Colombia (01–11 Feb 2026)</span>
             </p>
           </div>
         </div>

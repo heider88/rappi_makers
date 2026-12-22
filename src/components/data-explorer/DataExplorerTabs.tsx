@@ -17,7 +17,7 @@ import type {
   CleanAvailabilityDataset,
   DailySummaryRecord,
   TelemetryGapRecord,
-} from "@/lib/types";
+} from "@/types/availability";
 import {
   extractTimeFromColombiaTs,
   formatDurationMinutes,
@@ -27,7 +27,7 @@ import {
   formatShortDate,
   getGapTypeConfig,
   getSeverityConfig,
-} from "./formatters";
+} from "@/utils/formatters";
 
 type ExplorerTab = "incidents" | "daily" | "gaps";
 type GapFilterMode = "unplanned" | "overnight" | "all";
@@ -171,7 +171,7 @@ export function DataExplorerTabs({
                     <th className="py-2.5 px-3">Fecha & Ventana (COT)</th>
                     <th className="py-2.5 px-3">Duración</th>
                     <th className="py-2.5 px-3">Pico Previo → Valle</th>
-                    <th className="py-2.5 px-3">Tiendas Afectadas</th>
+                    <th className="py-2.5 px-3">Caída Valor Métrica</th>
                     <th className="py-2.5 px-3">% Caída vs Base</th>
                     <th className="py-2.5 px-3">Diagnóstico</th>
                     <th className="py-2.5 px-3 text-right">Acciones</th>
@@ -243,10 +243,10 @@ export function DataExplorerTabs({
 
                         <td className="py-3 px-3 align-top font-mono tabular-nums">
                           <div className="font-semibold text-white">
-                            -{formatInt(inc.estimatedLostStoresAtTrough)} tiendas
+                            -{formatInt(inc.estimatedLostStoresAtTrough)}
                           </div>
                           <div className="text-[10px] text-slate-400 mt-0.5">
-                            Disp. media: {formatPct(inc.avgAvailabilityDuringIncidentPct, 1)}
+                            valor métrica · disp. {formatPct(inc.avgAvailabilityDuringIncidentPct, 1)}
                           </div>
                         </td>
 
@@ -259,7 +259,15 @@ export function DataExplorerTabs({
                           </div>
                         </td>
 
-                        <td className="py-3 px-3 align-top max-w-[240px]">
+                        <td className="py-3 px-3 align-top max-w-[260px]">
+                          {(inc.lowBaselineConfidence || inc.isWeekend) && (
+                            <div className="mb-1.5 inline-flex items-start gap-1.5 px-2 py-1 rounded-lg bg-[#FFB020]/15 border border-[#FFB020]/40 font-mono text-[10px] text-[#FFB020] leading-snug">
+                              <AlertTriangle className="w-3 h-3 shrink-0 mt-0.5" />
+                              <span>
+                                Muestra fin de semana reducida (solo 2 días comparables en línea base)
+                              </span>
+                            </div>
+                          )}
                           <p className="text-xs text-slate-300 leading-relaxed">
                             {inc.notes}
                           </p>
@@ -302,19 +310,19 @@ export function DataExplorerTabs({
 
       {/* TAB 2: DAILY BREAKDOWN */}
       {activeTab === "daily" && (
-        <div className="p-4 sm:p-5 overflow-x-auto">
+        <div className="p-4 sm:p-5 space-y-3 overflow-x-auto">
           <table className="w-full text-left border-collapse min-w-[880px]">
             <thead>
               <tr className="border-b border-white/[0.08] font-mono text-[10px] uppercase tracking-wider text-slate-400">
                 <th className="py-2.5 px-3">Jornada</th>
                 <th className="py-2.5 px-3">Cobertura</th>
-                <th className="py-2.5 px-3">Prom. Tiendas</th>
-                <th className="py-2.5 px-3">Pico (Hora)</th>
+                <th className="py-2.5 px-3">Prom. Valor Métrica</th>
+                <th className="py-2.5 px-3">Valor Máx. (Hora)</th>
                 <th className="py-2.5 px-3">Mín. Activo (Hora)</th>
                 <th className="py-2.5 px-3">Disp. Relativa</th>
                 <th className="py-2.5 px-3">SLA ≥85%</th>
                 <th className="py-2.5 px-3">Peor Caída</th>
-                <th className="py-2.5 px-3">Incidentes</th>
+                <th className="py-2.5 px-3">Caídas</th>
                 <th className="py-2.5 px-3 text-right">Filtro</th>
               </tr>
             </thead>
@@ -329,7 +337,7 @@ export function DataExplorerTabs({
                     }`}
                   >
                     <td className="py-2.5 px-3">
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-2 flex-wrap">
                         <span className="font-semibold text-white">
                           {day.dayOfWeek} {formatShortDate(day.date)}
                         </span>
@@ -340,13 +348,21 @@ export function DataExplorerTabs({
                         )}
                         {day.isPartialDay && (
                           <span
-                            className="px-1.5 py-0.5 rounded bg-[#FFB020]/15 text-[10px] text-[#FFB020]"
-                            title={`Corte ${day.firstTime}–${day.lastTime}`}
+                            className="px-2 py-0.5 rounded bg-[#FFB020]/20 border border-[#FFB020]/45 text-[10px] font-semibold text-[#FFB020]"
+                            title={
+                              day.partialDayNote ??
+                              `Día parcial: termina a las ${day.lastTime} COT; promedio bruto no comparable con días completos.`
+                            }
                           >
-                            Hasta {day.lastTime.slice(0, 5)}
+                            Día parcial (hasta 15:00)
                           </span>
                         )}
                       </div>
+                      {day.isPartialDay && (
+                        <div className="text-[10px] text-[#FFB020]/90 mt-1">
+                          Corte 15:00:00 COT · promedio no comparable con días completos
+                        </div>
+                      )}
                     </td>
 
                     <td className="py-2.5 px-3">
@@ -365,7 +381,12 @@ export function DataExplorerTabs({
                     </td>
 
                     <td className="py-2.5 px-3 text-slate-200">
-                      {formatInt(day.avgVisibleStores)}
+                      <span>{formatInt(day.avgVisibleStores)}</span>
+                      {day.isPartialDay && (
+                        <span className="block text-[10px] text-[#FFB020] font-semibold mt-0.5">
+                          (parcial 15:00)
+                        </span>
+                      )}
                     </td>
 
                     <td className="py-2.5 px-3">
@@ -467,6 +488,18 @@ export function DataExplorerTabs({
               })}
             </tbody>
           </table>
+
+          <div className="rounded-xl bg-[#FFB020]/10 border border-[#FFB020]/30 px-3.5 py-2.5 flex items-start gap-2.5 text-xs text-slate-200">
+            <AlertTriangle className="w-4 h-4 text-[#FFB020] shrink-0 mt-0.5" />
+            <p className="leading-relaxed">
+              <strong className="font-semibold text-[#FFB020]">
+                Advertencia sobre 2026-02-11 — Día parcial (hasta 15:00):
+              </strong>{" "}
+              La jornada <span className="font-mono text-white">2026-02-11</span> termina a las{" "}
+              <span className="font-mono text-white">15:00:00 COT</span> (<strong>día parcial</strong>) y su promedio bruto del valor de la métrica de tiendas visibles{" "}
+              <strong className="text-[#FFB020]">no es comparable con días completos</strong>.
+            </p>
+          </div>
         </div>
       )}
 
@@ -521,12 +554,12 @@ export function DataExplorerTabs({
                 <Clock className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
                 <div className="text-xs">
                   <div className="font-semibold text-white">
-                    Ventana Programada del Monitor Sintético
+                    Huecos Nocturnos Recurrentes (~00:06–06:11 COT)
                   </div>
                   <p className="text-slate-400 mt-0.5 leading-relaxed">
-                    El bot sintético suspende muestreo cada madrugada entre{" "}
-                    <span className="font-mono text-slate-200">~00:05 y ~06:10 COT</span> (
-                    {cleaningAudit.scheduledOvernightBlackouts} silencios nocturnos esperados, no fallas).
+                    La serie registra intervalos sin muestras cada madrugada entre{" "}
+                    <span className="font-mono text-slate-200">~00:06 y ~06:11 COT</span> (
+                    {cleaningAudit.scheduledOvernightBlackouts} huecos nocturnos recurrentes; el CSV no documenta si fueron programados).
                   </p>
                 </div>
               </div>
@@ -557,7 +590,7 @@ export function DataExplorerTabs({
                     : "bg-[#161924] border-white/[0.08] text-slate-300 hover:text-white"
                 }`}
               >
-                Silencios nocturnos programados ({overnightGaps.length})
+                Huecos nocturnos recurrentes ({overnightGaps.length})
               </button>
 
               <button
@@ -580,11 +613,11 @@ export function DataExplorerTabs({
               <thead>
                 <tr className="border-b border-white/[0.08] font-mono text-[10px] uppercase tracking-wider text-slate-400">
                   <th className="py-2.5 px-3">Clasificación</th>
-                  <th className="py-2.5 px-3">Inicio Brecha (COT)</th>
+                  <th className="py-2.5 px-3">Inicio Hueco (COT)</th>
                   <th className="py-2.5 px-3">Reanudación (COT)</th>
                   <th className="py-2.5 px-3">Duración</th>
                   <th className="py-2.5 px-3">Puntos Faltantes</th>
-                  <th className="py-2.5 px-3">Tiendas Antes → Después</th>
+                  <th className="py-2.5 px-3">Valor Métrica Antes → Después</th>
                   <th className="py-2.5 px-3">Explicación Técnica</th>
                 </tr>
               </thead>

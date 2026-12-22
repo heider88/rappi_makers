@@ -1,16 +1,21 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getDashboardPayload } from "@/lib/queries";
+import { getDashboardPayload } from "@/server/query-layer";
 import type {
   DashboardFilters,
   DayTypeFilter,
   IncidentSeverity,
   Resolution,
   TimeSlotFilter,
-} from "@/lib/types";
+} from "@/types/availability";
 
 export const runtime = "nodejs";
 
-const VALID_SLOTS = new Set<TimeSlotFilter>(["all", "morning", "peak", "evening"]);
+const VALID_SLOTS = new Set<TimeSlotFilter>([
+  "all",
+  "morning",
+  "peak",
+  "evening",
+]);
 const VALID_DAY_TYPES = new Set<DayTypeFilter>(["all", "weekday", "weekend"]);
 const VALID_RESOLUTIONS = new Set<"auto" | Resolution>([
   "auto",
