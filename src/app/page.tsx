@@ -224,14 +224,14 @@ export default function ObservatoryPage() {
             />
 
             {errorMsg && (
-              <div className="rounded-2xl bg-[#FF3B5C]/12 border border-[#FF3B5C]/35 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-                <div className="text-xs text-[#FF3B5C] font-mono">
+              <div className="rounded-2xl bg-rose-50 border border-rose-200 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div className="text-xs text-rose-700 font-mono font-medium">
                   Error: {errorMsg}
                 </div>
                 <button
                   type="button"
                   onClick={() => setReloadNonce((n) => n + 1)}
-                  className="px-3 py-1.5 rounded-lg bg-[#161924] hover:bg-white/10 text-white border border-white/15 font-mono text-xs transition-colors"
+                  className="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-mono text-xs transition-colors shadow-sm"
                 >
                   Reintentar
                 </button>
@@ -279,7 +279,7 @@ export default function ObservatoryPage() {
         </div>
       </main>
 
-      <footer className="border-t border-white/[0.06] bg-[#090A0F]/80 py-3.5 px-4 sm:px-6 lg:px-8 2xl:px-10 mt-6">
+      <footer className="border-t border-slate-200 bg-white/90 py-3.5 px-4 sm:px-6 lg:px-8 2xl:px-10 mt-6">
         <div className="w-full max-w-[2400px] mx-auto flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-slate-500">
           <span>
             Rappi Telemetry · AI Store Availability Observatory · Monolito Next.js + Recharts + Gemini Tool Calling

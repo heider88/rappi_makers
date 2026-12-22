@@ -24,28 +24,33 @@ export function HeaderBar({
   const totalClean = meta?.cleaningAudit.cleanUniqueObservations ?? 67141;
 
   return (
-    <header className="sticky top-0 z-30 border-b border-white/[0.08] bg-[#090A0F]/85 backdrop-blur-xl">
+    <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/90 backdrop-blur-xl shadow-sm shadow-slate-900/[0.03]">
       <div className="w-full max-w-[2400px] mx-auto px-4 sm:px-6 lg:px-8 2xl:px-10 py-3.5 flex items-center justify-between gap-4">
         <div className="min-w-0">
           <div className="flex items-center gap-2.5 flex-wrap">
-            <h1 className="font-display text-base sm:text-lg md:text-xl font-bold tracking-tight text-white truncate">
+            <h1 className="font-display text-base sm:text-lg md:text-xl font-bold tracking-tight text-slate-900 truncate">
               Rappi Store Availability Observatory
             </h1>
-            <span className="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#161924] border border-white/[0.08] font-mono text-[10px] text-[#00E599]">
+            <span className="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 font-mono text-[10px] font-semibold text-emerald-700">
               {isLoading
                 ? "Estado: sincronizando datos…"
                 : `Telemetría activa · ${formatInt(totalClean)} muestras · 11 días`}
             </span>
           </div>
           <p
-            className="font-mono text-[11px] text-slate-400 truncate mt-0.5"
+            className="font-mono text-[11px] text-slate-500 truncate mt-0.5"
             title="Valor de synthetic_monitoring_visible_stores (el CSV no aclara si son tiendas únicas)"
           >
             <span>Valor de </span>
-            <span className="text-[#FF6B4A]">synthetic_monitoring_visible_stores</span>
-            <span className="text-slate-400"> (el CSV no aclara si son tiendas únicas)</span>
-            <span className="mx-1.5 text-slate-600 hidden lg:inline">·</span>
-            <span className="hidden lg:inline text-slate-300">
+            <span className="text-[#D92E0F] font-semibold">
+              synthetic_monitoring_visible_stores
+            </span>
+            <span className="text-slate-500">
+              {" "}
+              (el CSV no aclara si son tiendas únicas)
+            </span>
+            <span className="mx-1.5 text-slate-300 hidden lg:inline">·</span>
+            <span className="hidden lg:inline text-slate-600">
               Cada 10s · GMT-5 Colombia (01–11 Feb 2026)
             </span>
           </p>
@@ -55,7 +60,7 @@ export function HeaderBar({
           <button
             type="button"
             onClick={onOpenArchitecture}
-            className="px-3.5 py-2 rounded-xl bg-[#161924] hover:bg-[#1D2130] text-slate-200 hover:text-white border border-white/[0.1] hover:border-[#FF441F]/40 text-xs font-medium transition-all"
+            className="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 hover:text-slate-900 border border-slate-200 hover:border-[#FF441F]/50 text-xs font-semibold transition-all shadow-sm"
           >
             <span className="hidden sm:inline">Arquitectura y Limpieza</span>
             <span className="sm:hidden">Arquitectura</span>
@@ -65,10 +70,10 @@ export function HeaderBar({
             <button
               type="button"
               onClick={onToggleChatCollapse}
-              className={`hidden xl:inline-flex items-center px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all ${
+              className={`hidden xl:inline-flex items-center px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all shadow-sm ${
                 isChatCollapsed
-                  ? "bg-[#FF441F] hover:bg-[#FF6B4A] text-white border-[#FF441F] shadow-md shadow-[#FF441F]/20"
-                  : "bg-[#161924] hover:bg-[#1D2130] text-slate-200 hover:text-white border-white/[0.1]"
+                  ? "bg-[#FF441F] hover:bg-[#D92E0F] text-white border-[#FF441F]"
+                  : "bg-slate-100 hover:bg-slate-200 text-slate-800 border-slate-200"
               }`}
             >
               {isChatCollapsed ? "Mostrar Copiloto IA" : "Ancho Completo"}
@@ -78,7 +83,7 @@ export function HeaderBar({
           <button
             type="button"
             onClick={onOpenMobileChat}
-            className="xl:hidden px-3 py-2 rounded-xl bg-[#FF441F] hover:bg-[#FF6B4A] text-white text-xs font-semibold shadow-md shadow-[#FF441F]/20 transition-all"
+            className="xl:hidden px-3 py-2 rounded-xl bg-[#FF441F] hover:bg-[#D92E0F] text-white text-xs font-semibold shadow-sm transition-all"
           >
             Copiloto IA
           </button>

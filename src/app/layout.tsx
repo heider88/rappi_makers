@@ -21,9 +21,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Rappi Telemetry · AI Store Availability Observatory",
+  title: "Rappi Telemetry · Store Availability Observatory",
   description:
-    "Dashboard analítico e inteligencia conversacional con tool calling para monitoreo histórico del valor de la métrica de tiendas visibles (synthetic_monitoring_visible_stores) en Rappi.",
+    "Dashboard analítico y asistente conversacional sobre el valor de la métrica de tiendas visibles en Rappi.",
 };
 
 export default function RootLayout({
@@ -34,9 +34,9 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${outfit.variable} ${jakarta.variable} ${jetbrainsMono.variable} dark`}
+      className={`${outfit.variable} ${jakarta.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="font-sans telemetry-bg min-h-screen text-slate-100 selection:bg-[#FF441F]/30 selection:text-white">
+      <body className="font-sans telemetry-bg min-h-screen text-slate-900 selection:bg-[#FF441F]/20 selection:text-slate-900">
         {children}
       </body>
     </html>

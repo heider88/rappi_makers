@@ -28,11 +28,11 @@ export function KpiGrid({ kpis, isLoading }: KpiGridProps) {
         {Array.from({ length: 5 }).map((_, idx) => (
           <div
             key={idx}
-            className="h-40 rounded-2xl bg-[#10121A] border border-white/[0.08] p-5 animate-pulse flex flex-col justify-between"
+            className="h-40 rounded-2xl bg-white border border-slate-200 p-5 animate-pulse flex flex-col justify-between shadow-sm"
           >
-            <div className="h-3.5 w-32 rounded bg-white/10" />
-            <div className="h-8 w-24 rounded bg-white/10" />
-            <div className="h-3 w-40 rounded bg-white/5" />
+            <div className="h-3.5 w-32 rounded bg-slate-200" />
+            <div className="h-8 w-24 rounded bg-slate-200" />
+            <div className="h-3 w-40 rounded bg-slate-100" />
           </div>
         ))}
       </section>
@@ -44,10 +44,10 @@ export function KpiGrid({ kpis, isLoading }: KpiGridProps) {
   const availabilityHealthy = kpis.relativeAvailabilityPct >= 95;
   const slaColor =
     kpis.slaCompliancePct >= 96
-      ? "text-[#00E599] bg-[#00E599]/12 border-[#00E599]/30"
+      ? "text-emerald-700 bg-emerald-50 border-emerald-200"
       : kpis.slaCompliancePct >= 90
-      ? "text-[#FFB020] bg-[#FFB020]/12 border-[#FFB020]/30"
-      : "text-[#FF3B5C] bg-[#FF3B5C]/12 border-[#FF3B5C]/30";
+      ? "text-amber-800 bg-amber-50 border-amber-200"
+      : "text-rose-700 bg-rose-50 border-rose-200";
 
   return (
     <section
@@ -56,22 +56,22 @@ export function KpiGrid({ kpis, isLoading }: KpiGridProps) {
     >
       <div className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(240px,1fr))]">
         {/* 1. Disponibilidad Relativa vs Curva Esperada */}
-        <div className="relative overflow-hidden rounded-2xl bg-[#10121A] border border-white/[0.08] hover:border-[#00E599]/35 p-5 flex flex-col justify-between transition-colors">
-          <div className="text-xs font-medium text-slate-300 leading-snug">
+        <div className="relative overflow-hidden rounded-2xl bg-white border border-slate-200 hover:border-emerald-300 p-5 flex flex-col justify-between transition-colors shadow-sm">
+          <div className="text-xs font-semibold text-slate-600 leading-snug">
             Disponibilidad Relativa vs Curva Esperada
           </div>
 
           <div className="my-2.5">
             <div
               className={`font-mono text-2xl sm:text-[26px] font-bold tracking-tight tabular-nums ${
-                availabilityHealthy ? "text-[#00E599]" : "text-[#FFB020]"
+                availabilityHealthy ? "text-emerald-700" : "text-amber-700"
               }`}
             >
               {formatPct(kpis.relativeAvailabilityPct, 2)}
             </div>
-            <div className="mt-1.5 h-1.5 w-full rounded-full bg-[#161924] overflow-hidden">
+            <div className="mt-1.5 h-1.5 w-full rounded-full bg-slate-100 overflow-hidden">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-[#00E599] to-emerald-400 transition-all duration-500"
+                className="h-full rounded-full bg-emerald-600 transition-all duration-500"
                 style={{
                   width: `${Math.max(0, Math.min(100, kpis.relativeAvailabilityPct))}%`,
                 }}
@@ -81,7 +81,7 @@ export function KpiGrid({ kpis, isLoading }: KpiGridProps) {
 
           <div className="pt-1">
             <span
-              className={`inline-flex items-center px-2 py-0.5 rounded-md border font-mono text-[11px] tabular-nums ${slaColor}`}
+              className={`inline-flex items-center px-2 py-0.5 rounded-md border font-mono text-[11px] font-medium tabular-nums ${slaColor}`}
             >
               Tiempo sobre el 85 % de lo esperado: {formatPct(kpis.slaCompliancePct, 1)}
             </span>
@@ -89,52 +89,52 @@ export function KpiGrid({ kpis, isLoading }: KpiGridProps) {
         </div>
 
         {/* 2. Valor máx. métrica tiendas visibles */}
-        <div className="relative overflow-hidden rounded-2xl bg-[#10121A] border border-white/[0.08] hover:border-[#FF441F]/35 p-5 flex flex-col justify-between transition-colors">
-          <div className="text-xs font-medium text-slate-300 leading-snug">
+        <div className="relative overflow-hidden rounded-2xl bg-white border border-slate-200 hover:border-[#FF441F]/40 p-5 flex flex-col justify-between transition-colors shadow-sm">
+          <div className="text-xs font-semibold text-slate-600 leading-snug">
             Valor máx. métrica tiendas visibles
           </div>
 
           <div className="my-2.5">
-            <div className="font-mono text-2xl sm:text-[26px] font-bold tracking-tight text-white tabular-nums">
+            <div className="font-mono text-2xl sm:text-[26px] font-bold tracking-tight text-slate-900 tabular-nums">
               {formatInt(kpis.peakVisibleStores)}
             </div>
-            <p className="text-[11px] text-slate-400 mt-0.5">
+            <p className="text-[11px] text-slate-500 mt-0.5">
               Valor máximo registrado de la métrica
             </p>
           </div>
 
-          <div className="pt-1 border-t border-white/[0.06] font-mono text-[11px] text-slate-300 tabular-nums truncate">
+          <div className="pt-1.5 border-t border-slate-100 font-mono text-[11px] text-slate-600 tabular-nums truncate">
             {formatCompactColombiaTs(kpis.peakTimestampColombia)}
           </div>
         </div>
 
-        {/* 3. Promedio Activo & Mínimo Operativo */}
-        <div className="relative overflow-hidden rounded-2xl bg-[#10121A] border border-white/[0.08] hover:border-sky-400/35 p-5 flex flex-col justify-between transition-colors">
-          <div className="text-xs font-medium text-slate-300 leading-snug">
+        {/* 3. Promedio y Mínimo Operativo */}
+        <div className="relative overflow-hidden rounded-2xl bg-white border border-slate-200 hover:border-sky-300 p-5 flex flex-col justify-between transition-colors shadow-sm">
+          <div className="text-xs font-semibold text-slate-600 leading-snug">
             Promedio y Mínimo Operativo
           </div>
 
           <div className="my-2.5 flex items-baseline justify-between gap-2">
             <div>
-              <div className="font-mono text-2xl sm:text-[26px] font-bold tracking-tight text-white tabular-nums">
+              <div className="font-mono text-2xl sm:text-[26px] font-bold tracking-tight text-slate-900 tabular-nums">
                 {formatInt(kpis.avgVisibleStores)}
               </div>
-              <span className="text-[11px] text-slate-400">Valor prom. de la métrica</span>
+              <span className="text-[11px] text-slate-500">Valor prom. de la métrica</span>
             </div>
             <div className="text-right">
-              <div className="font-mono text-base font-semibold text-[#FFB020] tabular-nums">
+              <div className="font-mono text-base font-semibold text-amber-700 tabular-nums">
                 {formatInt(kpis.minActiveVisibleStores)}
               </div>
-              <span className="text-[10px] font-mono text-slate-400">Mín. horario activo</span>
+              <span className="text-[10px] font-mono text-slate-500">Mín. horario activo</span>
             </div>
           </div>
 
           <div
-            className="pt-1 border-t border-white/[0.06] font-mono text-[11px] text-slate-400 tabular-nums truncate"
+            className="pt-1.5 border-t border-slate-100 font-mono text-[11px] text-slate-500 tabular-nums truncate"
             title={kpis.minActiveTimestampColombia}
           >
             Valle activo:{" "}
-            <span className="text-slate-200">
+            <span className="text-slate-800 font-medium">
               {kpis.minActiveTimestampColombia
                 ? `${formatShortDate(kpis.minActiveTimestampColombia.split(" ")[0])} ${extractTimeFromColombiaTs(
                     kpis.minActiveTimestampColombia
@@ -145,59 +145,59 @@ export function KpiGrid({ kpis, isLoading }: KpiGridProps) {
         </div>
 
         {/* 4. Caídas Anómalas Detectadas */}
-        <div className="relative overflow-hidden rounded-2xl bg-[#10121A] border border-white/[0.08] hover:border-[#FF3B5C]/40 p-5 flex flex-col justify-between transition-colors">
-          <div className="text-xs font-medium text-slate-300 leading-snug">
+        <div className="relative overflow-hidden rounded-2xl bg-white border border-slate-200 hover:border-rose-300 p-5 flex flex-col justify-between transition-colors shadow-sm">
+          <div className="text-xs font-semibold text-slate-600 leading-snug">
             Caídas Anómalas Detectadas
           </div>
 
           <div className="my-2.5 flex items-baseline justify-between gap-2">
-            <div className="font-mono text-2xl sm:text-[26px] font-bold tracking-tight text-white tabular-nums">
+            <div className="font-mono text-2xl sm:text-[26px] font-bold tracking-tight text-slate-900 tabular-nums">
               {formatInt(kpis.incidentsTotal)}
             </div>
-            <div className="font-mono text-xs text-[#FF3B5C] font-semibold tabular-nums">
+            <div className="font-mono text-xs text-rose-700 font-semibold tabular-nums">
               Caída máx: -{formatPct(kpis.worstIncidentDropPct, 1)}
             </div>
           </div>
 
-          <div className="pt-1 border-t border-white/[0.06] flex items-center gap-1.5 flex-wrap font-mono text-[10px] tabular-nums">
-            <span className="px-1.5 py-0.5 rounded bg-[#FF3B5C]/15 text-[#FF3B5C] border border-[#FF3B5C]/30">
+          <div className="pt-1.5 border-t border-slate-100 flex items-center gap-1.5 flex-wrap font-mono text-[10px] tabular-nums">
+            <span className="px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200 font-medium">
               {kpis.criticalIncidents} críticas
             </span>
-            <span className="px-1.5 py-0.5 rounded bg-[#FFB020]/15 text-[#FFB020] border border-[#FFB020]/30">
+            <span className="px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 font-medium">
               {kpis.majorIncidents} mayores
             </span>
-            <span className="px-1.5 py-0.5 rounded bg-sky-400/15 text-sky-300 border border-sky-400/30">
+            <span className="px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200 font-medium">
               {kpis.moderateIncidents} moderadas
             </span>
           </div>
         </div>
 
         {/* 5. Cobertura de Telemetría Activa */}
-        <div className="relative overflow-hidden rounded-2xl bg-[#10121A] border border-white/[0.08] hover:border-white/20 p-5 flex flex-col justify-between transition-colors">
-          <div className="text-xs font-medium text-slate-300 leading-snug">
+        <div className="relative overflow-hidden rounded-2xl bg-white border border-slate-200 hover:border-slate-300 p-5 flex flex-col justify-between transition-colors shadow-sm">
+          <div className="text-xs font-semibold text-slate-600 leading-snug">
             Cobertura de Telemetría Activa
           </div>
 
           <div className="my-2.5">
-            <div className="font-mono text-2xl sm:text-[26px] font-bold tracking-tight text-white tabular-nums">
+            <div className="font-mono text-2xl sm:text-[26px] font-bold tracking-tight text-slate-900 tabular-nums">
               {formatPct(kpis.telemetryCoveragePct, 2)}
             </div>
-            <p className="text-[11px] text-slate-400 mt-0.5 font-mono tabular-nums">
+            <p className="text-[11px] text-slate-500 mt-0.5 font-mono tabular-nums">
               {formatInt(kpis.observationsCount)} muestras (cada 10s)
             </p>
           </div>
 
-          <div className="pt-1 border-t border-white/[0.06] font-mono text-[11px] text-slate-300 tabular-nums flex items-center justify-between">
+          <div className="pt-1.5 border-t border-slate-100 font-mono text-[11px] text-slate-600 tabular-nums flex items-center justify-between">
             <span>Ventana activa:</span>
-            <span className="text-white font-semibold">
+            <span className="text-slate-900 font-semibold">
               {formatPct(kpis.activeHoursMonitored, 1).replace("%", " h")}
             </span>
           </div>
         </div>
       </div>
 
-      <p className="font-mono text-[11px] text-slate-400 px-1">
-        Nota: Valor de <code className="text-[#FF6B4A]">synthetic_monitoring_visible_stores</code> (el CSV no aclara si son tiendas únicas).
+      <p className="font-mono text-[11px] text-slate-500 px-1">
+        Nota: Valor de <code className="text-[#D92E0F] font-semibold">synthetic_monitoring_visible_stores</code> (el CSV no aclara si son tiendas únicas).
       </p>
     </section>
   );

@@ -116,11 +116,11 @@ export function FilterControlBar({
   };
 
   return (
-    <section className="rounded-2xl bg-[#10121A] border border-white/[0.08] p-5 space-y-4 shadow-xl shadow-black/30">
+    <section className="rounded-2xl bg-white border border-slate-200 p-5 space-y-4 shadow-sm">
       {/* Quick Investigation Scenario Presets */}
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/[0.06]">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="font-mono text-[11px] uppercase tracking-wider text-slate-400 mr-1">
+          <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500 mr-1">
             Escenarios rápidos:
           </span>
 
@@ -137,10 +137,10 @@ export function FilterControlBar({
                 focusIncidentId: undefined,
               })
             }
-            className={`px-3 py-1.5 rounded-xl text-xs font-medium border transition-all ${
+            className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
               isFullOverview
-                ? "bg-[#FF441F]/20 border-[#FF441F]/50 text-white shadow-sm shadow-[#FF441F]/15"
-                : "bg-[#161924] border-white/[0.08] text-slate-300 hover:text-white hover:border-white/20"
+                ? "bg-[#FF441F] border-[#FF441F] text-white shadow-sm"
+                : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100 hover:text-slate-900"
             }`}
           >
             Panorama Completo (11 días)
@@ -159,10 +159,10 @@ export function FilterControlBar({
                 resolution: "10s",
               })
             }
-            className={`px-3 py-1.5 rounded-xl text-xs font-medium border transition-all ${
+            className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
               isPresetInc8
-                ? "bg-[#FF3B5C]/20 border-[#FF3B5C]/50 text-[#FF3B5C] font-semibold shadow-sm shadow-[#FF3B5C]/15"
-                : "bg-[#161924] border-white/[0.08] text-slate-300 hover:text-white hover:border-[#FF3B5C]/40"
+                ? "bg-rose-600 border-rose-600 text-white shadow-sm"
+                : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200"
             }`}
           >
             Caída anómala 10-Feb (Zoom 10s)
@@ -181,10 +181,10 @@ export function FilterControlBar({
                 focusIncidentId: undefined,
               })
             }
-            className={`px-3 py-1.5 rounded-xl text-xs font-medium border transition-all ${
+            className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
               isPresetFeb08
-                ? "bg-[#FFB020]/20 border-[#FFB020]/50 text-[#FFB020] font-semibold"
-                : "bg-[#161924] border-white/[0.08] text-slate-300 hover:text-white hover:border-[#FFB020]/40"
+                ? "bg-amber-600 border-amber-600 text-white shadow-sm"
+                : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-amber-50 hover:text-amber-800 hover:border-amber-200"
             }`}
           >
             Caída anómala + Hueco 08-Feb
@@ -203,10 +203,10 @@ export function FilterControlBar({
                 focusIncidentId: undefined,
               })
             }
-            className={`px-3 py-1.5 rounded-xl text-xs font-medium border transition-all ${
+            className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
               isPresetFeb02
-                ? "bg-sky-500/20 border-sky-400/50 text-sky-300 font-semibold"
-                : "bg-[#161924] border-white/[0.08] text-slate-300 hover:text-white hover:border-sky-400/40"
+                ? "bg-sky-600 border-sky-600 text-white shadow-sm"
+                : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-sky-50 hover:text-sky-800 hover:border-sky-200"
             }`}
           >
             Caída anómala Lunes 02-Feb
@@ -227,7 +227,7 @@ export function FilterControlBar({
                 focusIncidentId: undefined,
               })
             }
-            className="px-2.5 py-1 rounded-lg bg-white/[0.04] hover:bg-white/[0.09] text-slate-300 text-xs font-mono transition-colors"
+            className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-mono font-medium transition-colors"
           >
             Restablecer
           </button>
@@ -238,13 +238,13 @@ export function FilterControlBar({
       <div className="grid gap-3.5 [grid-template-columns:repeat(auto-fit,minmax(170px,1fr))]">
         {/* Start Date */}
         <label className="flex flex-col gap-1">
-          <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+          <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-500">
             Fecha Inicio
           </span>
           <select
             value={startDate}
             onChange={(e) => handleStartDateChange(e.target.value)}
-            className="h-9 rounded-xl bg-[#161924] border border-white/[0.1] px-2.5 font-mono text-xs text-slate-100 focus:outline-none focus:border-[#FF441F] transition-colors"
+            className="h-9 rounded-xl bg-slate-50 border border-slate-200 px-2.5 font-mono text-xs text-slate-900 focus:outline-none focus:border-[#FF441F] focus:bg-white transition-colors"
           >
             {dates.map((d) => (
               <option key={d} value={d}>
@@ -256,13 +256,13 @@ export function FilterControlBar({
 
         {/* End Date */}
         <label className="flex flex-col gap-1">
-          <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+          <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-500">
             Fecha Fin
           </span>
           <select
             value={endDate}
             onChange={(e) => handleEndDateChange(e.target.value)}
-            className="h-9 rounded-xl bg-[#161924] border border-white/[0.1] px-2.5 font-mono text-xs text-slate-100 focus:outline-none focus:border-[#FF441F] transition-colors"
+            className="h-9 rounded-xl bg-slate-50 border border-slate-200 px-2.5 font-mono text-xs text-slate-900 focus:outline-none focus:border-[#FF441F] focus:bg-white transition-colors"
           >
             {dates.map((d) => (
               <option key={d} value={d}>
@@ -274,7 +274,7 @@ export function FilterControlBar({
 
         {/* Time Slot */}
         <label className="flex flex-col gap-1">
-          <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+          <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-500">
             Franja Horaria
           </span>
           <select
@@ -285,7 +285,7 @@ export function FilterControlBar({
                 timeSlot: e.target.value as TimeSlotFilter,
               })
             }
-            className="h-9 rounded-xl bg-[#161924] border border-white/[0.1] px-2.5 text-xs text-slate-100 focus:outline-none focus:border-[#FF441F] transition-colors"
+            className="h-9 rounded-xl bg-slate-50 border border-slate-200 px-2.5 text-xs text-slate-900 focus:outline-none focus:border-[#FF441F] focus:bg-white transition-colors"
           >
             <option value="all">Todo el día</option>
             <option value="morning">Mañana 06-12h</option>
@@ -296,7 +296,7 @@ export function FilterControlBar({
 
         {/* Day Type */}
         <label className="flex flex-col gap-1">
-          <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+          <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-500">
             Tipo de Día
           </span>
           <select
@@ -307,7 +307,7 @@ export function FilterControlBar({
                 dayType: e.target.value as DayTypeFilter,
               })
             }
-            className="h-9 rounded-xl bg-[#161924] border border-white/[0.1] px-2.5 text-xs text-slate-100 focus:outline-none focus:border-[#FF441F] transition-colors"
+            className="h-9 rounded-xl bg-slate-50 border border-slate-200 px-2.5 text-xs text-slate-900 focus:outline-none focus:border-[#FF441F] focus:bg-white transition-colors"
           >
             <option value="all">Todos</option>
             <option value="weekday">Entre semana</option>
@@ -317,10 +317,10 @@ export function FilterControlBar({
 
         {/* Resolution */}
         <label className="flex flex-col gap-1">
-          <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400 flex items-center justify-between">
+          <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-500 flex items-center justify-between">
             <span>Resolución</span>
             {effectiveResolution && (
-              <span className="text-[10px] text-[#00E599]">({effectiveResolution})</span>
+              <span className="text-[10px] text-emerald-700">({effectiveResolution})</span>
             )}
           </span>
           <select
@@ -331,7 +331,7 @@ export function FilterControlBar({
                 resolution: e.target.value as "auto" | Resolution,
               })
             }
-            className="h-9 rounded-xl bg-[#161924] border border-white/[0.1] px-2.5 font-mono text-xs text-slate-100 focus:outline-none focus:border-[#FF441F] transition-colors"
+            className="h-9 rounded-xl bg-slate-50 border border-slate-200 px-2.5 font-mono text-xs text-slate-900 focus:outline-none focus:border-[#FF441F] focus:bg-white transition-colors"
           >
             <option value="auto">Auto</option>
             <option value="10s">10s (Crudo)</option>
@@ -345,7 +345,7 @@ export function FilterControlBar({
 
         {/* Incident Severity */}
         <label className="flex flex-col gap-1">
-          <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+          <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-500">
             Severidad Inc.
           </span>
           <select
@@ -356,7 +356,7 @@ export function FilterControlBar({
                 severity: e.target.value as "all" | IncidentSeverity,
               })
             }
-            className="h-9 rounded-xl bg-[#161924] border border-white/[0.1] px-2.5 text-xs text-slate-100 focus:outline-none focus:border-[#FF441F] transition-colors"
+            className="h-9 rounded-xl bg-slate-50 border border-slate-200 px-2.5 text-xs text-slate-900 focus:outline-none focus:border-[#FF441F] focus:bg-white transition-colors"
           >
             <option value="all">Todas</option>
             <option value="critical">Crítica</option>
@@ -368,10 +368,10 @@ export function FilterControlBar({
 
       {/* Active Incident Zoom Banner */}
       {filters.focusIncidentId && (
-        <div className="rounded-xl bg-gradient-to-r from-[#FF3B5C]/15 via-[#FF441F]/10 to-[#161924] border border-[#FF3B5C]/35 px-4 py-3 flex flex-wrap items-center justify-between gap-3 animate-fade-up">
+        <div className="rounded-xl bg-rose-50/80 border border-rose-200 px-4 py-3 flex flex-wrap items-center justify-between gap-3 animate-fade-up">
           <div className="text-xs min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="font-mono font-semibold text-white">
+              <span className="font-mono font-bold text-slate-900">
                 MODO INSPECCIÓN DE CAÍDA ANÓMALA ({filters.focusIncidentId.toUpperCase()})
               </span>
               {focusedIncident && (
@@ -386,28 +386,28 @@ export function FilterControlBar({
               {focusedIncident &&
                 (focusedIncident.lowBaselineConfidence ||
                   focusedIncident.isWeekend) && (
-                  <span className="px-2 py-0.5 rounded-full bg-[#FFB020]/15 border border-[#FFB020]/40 font-mono text-[10px] text-[#FFB020]">
+                  <span className="px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 font-mono text-[10px] font-semibold text-amber-800">
                     Muestra fin de semana reducida (solo 2 días comparables en línea base)
                   </span>
                 )}
               {isLoading && (
-                <span className="font-mono text-[11px] text-slate-400">
+                <span className="font-mono text-[11px] text-slate-500">
                   Actualizando…
                 </span>
               )}
             </div>
             {focusedIncident ? (
-              <p className="font-mono text-[11px] text-slate-300 mt-1 truncate">
+              <p className="font-mono text-[11px] text-slate-700 mt-1 truncate">
                 {focusedIncident.dayOfWeek} {formatShortDate(focusedIncident.date)} ·{" "}
                 {extractTimeFromColombiaTs(focusedIncident.startColombia)} a{" "}
                 {extractTimeFromColombiaTs(focusedIncident.endColombia)} COT · Valle:{" "}
-                <span className="text-[#FF3B5C] font-semibold">
+                <span className="text-rose-700 font-bold">
                   valor métrica {formatInt(focusedIncident.troughVisibleStores)} (-
                   {formatPct(focusedIncident.maxDropVsBaselinePct)})
                 </span>
               </p>
             ) : (
-              <p className="font-mono text-[11px] text-slate-300 mt-1">
+              <p className="font-mono text-[11px] text-slate-600 mt-1">
                 Ventana ampliada de alta resolución (10s) centrada alrededor del evento seleccionado.
               </p>
             )}
@@ -416,7 +416,7 @@ export function FilterControlBar({
           <button
             type="button"
             onClick={onExitIncidentZoom}
-            className="px-3 py-1.5 rounded-lg bg-[#161924] hover:bg-white/10 text-white border border-white/15 font-mono text-xs transition-colors shrink-0"
+            className="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-mono text-xs font-semibold transition-colors shrink-0 shadow-sm"
           >
             Salir de Zoom
           </button>

@@ -90,23 +90,23 @@ export function getSeverityConfig(severity: IncidentSeverity): {
     case "critical":
       return {
         label: "Crítica",
-        badgeClass: "bg-[#FF3B5C]/15 text-[#FF3B5C] border-[#FF3B5C]/35",
-        dotClass: "bg-[#FF3B5C]",
-        textClass: "text-[#FF3B5C]",
+        badgeClass: "bg-rose-50 text-rose-700 border-rose-200 font-semibold",
+        dotClass: "bg-rose-600",
+        textClass: "text-rose-700",
       };
     case "major":
       return {
         label: "Mayor",
-        badgeClass: "bg-[#FFB020]/15 text-[#FFB020] border-[#FFB020]/35",
-        dotClass: "bg-[#FFB020]",
-        textClass: "text-[#FFB020]",
+        badgeClass: "bg-amber-50 text-amber-800 border-amber-200 font-semibold",
+        dotClass: "bg-amber-600",
+        textClass: "text-amber-700",
       };
     case "moderate":
       return {
         label: "Moderada",
-        badgeClass: "bg-sky-400/15 text-sky-300 border-sky-400/30",
-        dotClass: "bg-sky-400",
-        textClass: "text-sky-300",
+        badgeClass: "bg-sky-50 text-sky-700 border-sky-200 font-semibold",
+        dotClass: "bg-sky-600",
+        textClass: "text-sky-700",
       };
   }
 }
@@ -120,26 +120,26 @@ export function getStatusConfig(status: TimeSeriesPoint["status"]): {
     case "healthy":
       return {
         label: "Saludable",
-        badgeClass: "bg-[#00E599]/15 text-[#00E599] border-[#00E599]/30",
-        dotColor: "#00E599",
+        badgeClass: "bg-emerald-50 text-emerald-700 border-emerald-200 font-semibold",
+        dotColor: "#059669",
       };
     case "warning":
       return {
         label: "Degradación",
-        badgeClass: "bg-[#FFB020]/15 text-[#FFB020] border-[#FFB020]/30",
-        dotColor: "#FFB020",
+        badgeClass: "bg-amber-50 text-amber-800 border-amber-200 font-semibold",
+        dotColor: "#D97706",
       };
     case "critical":
       return {
         label: "Crítico",
-        badgeClass: "bg-[#FF3B5C]/15 text-[#FF3B5C] border-[#FF3B5C]/35",
-        dotColor: "#FF3B5C",
+        badgeClass: "bg-rose-50 text-rose-700 border-rose-200 font-semibold",
+        dotColor: "#E11D48",
       };
     case "ramp":
       return {
         label: "Rampa Nocturna/Apertura",
-        badgeClass: "bg-slate-500/20 text-slate-300 border-slate-400/25",
-        dotColor: "#94A3B8",
+        badgeClass: "bg-slate-100 text-slate-700 border-slate-200",
+        dotColor: "#64748B",
       };
   }
 }
@@ -152,17 +152,17 @@ export function getGapTypeConfig(type: GapType): {
     case "missing_export_hour":
       return {
         label: "Hora Faltante de Exportación",
-        badgeClass: "bg-[#FF3B5C]/15 text-[#FF3B5C] border-[#FF3B5C]/35",
+        badgeClass: "bg-rose-50 text-rose-700 border-rose-200 font-semibold",
       };
     case "intraday_dropout":
       return {
         label: "Micro-corte Intradía",
-        badgeClass: "bg-[#FFB020]/15 text-[#FFB020] border-[#FFB020]/35",
+        badgeClass: "bg-amber-50 text-amber-800 border-amber-200 font-semibold",
       };
     case "overnight_schedule":
       return {
         label: "Hueco Nocturno Recurrente",
-        badgeClass: "bg-slate-500/15 text-slate-300 border-white/10",
+        badgeClass: "bg-slate-100 text-slate-700 border-slate-200",
       };
   }
 }
