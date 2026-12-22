@@ -254,8 +254,8 @@ export function ArchitectureModal({ isOpen, onClose, meta }: ArchitectureModalPr
               </div>
               <p className="text-xs text-slate-400 leading-relaxed">
                 El valor de la métrica de tiendas visibles (<code className="text-slate-300">synthetic_monitoring_visible_stores</code>; el CSV no aclara si son tiendas únicas) sigue un ciclo diario de apertura (~06:10 COT) y cierre (~00:05 COT). Evaluar contra un umbral fijo generaría falsas alarmas cada mañana. Por ello calculamos la{" "}
-                <span className="text-slate-200 font-medium">mediana esperada por bloque de 5 minutos (`baseline5m` / LODO)</span> y medimos el cumplimiento SLA cuando el valor de la métrica alcanza al menos el{" "}
-                <span className="font-mono text-[#00E599]">85%</span> de su curva esperada para esa hora.
+                <span className="text-slate-200 font-medium">mediana esperada por bloque de 5 minutos comparando con los otros días similares</span> y medimos el tiempo sobre el{" "}
+                <span className="font-mono text-[#00E599]">85 %</span> de lo esperado para esa hora.
               </p>
             </div>
 

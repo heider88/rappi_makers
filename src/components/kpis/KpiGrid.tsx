@@ -95,7 +95,7 @@ export function KpiGrid({ kpis, isLoading }: KpiGridProps) {
             <span
               className={`inline-flex items-center px-2 py-0.5 rounded-md border font-mono text-[11px] tabular-nums ${slaColor}`}
             >
-              Cumplimiento SLA ≥85%: {formatPct(kpis.slaCompliancePct, 1)}
+              Tiempo sobre el 85 % de lo esperado: {formatPct(kpis.slaCompliancePct, 1)}
             </span>
           </div>
         </div>

@@ -20,7 +20,7 @@ export function buildQueryTools(traces: ToolExecutionTrace[]) {
   return {
     getOverviewMetrics: tool({
       description:
-        "Obtiene los KPIs agregados del valor de la métrica de tiendas visibles (promedio, máximo exacto y su fecha/hora HH:mm:ss COT, mínimo activo, disponibilidad relativa vs línea base leave-one-day-out %, cumplimiento SLA >=85%, cobertura de telemetría % y conteo de caídas anómalas) para todo el dataset o un rango filtrado.",
+        "Obtiene los KPIs agregados del valor de la métrica de tiendas visibles (promedio, máximo exacto y su fecha/hora HH:mm:ss COT, mínimo activo, disponibilidad relativa comparando con los otros días similares %, tiempo sobre el 85 % de lo esperado %, cobertura de telemetría % y conteo de caídas anómalas) para todo el dataset o un rango filtrado.",
       inputSchema: z.object({
         startDate: z
           .string()
@@ -61,7 +61,7 @@ export function buildQueryTools(traces: ToolExecutionTrace[]) {
 
     getIncidents: tool({
       description:
-        "Lista las caídas anómalas detectadas contra la línea base leave-one-day-out por bloques de 5 minutos, incluyendo fecha, hora exacta de inicio/fin, valor mínimo exacto de la métrica (troughVisibleStores) y su hora exacta al segundo (troughColombia), duración en minutos, % de caída en bloque de 5 min (maxDropVsBaselinePct), días pares usados en la línea base (peerDaysUsed) y advertencias de baja muestra en fin de semana.",
+        "Lista las caídas anómalas detectadas por bloques de 5 minutos comparando con los otros días similares, incluyendo fecha, hora exacta de inicio/fin, valor mínimo exacto de la métrica (troughVisibleStores) y su hora exacta al segundo (troughColombia), duración en minutos, % de caída en bloque de 5 min (maxDropVsBaselinePct), días similares usados en la línea base (peerDaysUsed) y advertencias de baja muestra en fin de semana.",
       inputSchema: z.object({
         startDate: z
           .string()
@@ -101,7 +101,7 @@ export function buildQueryTools(traces: ToolExecutionTrace[]) {
 
     getDailyBreakdown: tool({
       description:
-        "Devuelve el resumen estadístico día por día (2026-02-01 al 2026-02-11): valor promedio, mediana, máximo y hora del máximo, mínimo activo, disponibilidad relativa vs línea base leave-one-day-out %, peor caída 5m %, cobertura de telemetría %, cantidad de caídas anómalas y marca de día parcial (2026-02-11 termina a las 15:00:00 COT).",
+        "Devuelve el resumen estadístico día por día (2026-02-01 al 2026-02-11): valor promedio, mediana, máximo y hora del máximo, mínimo activo, disponibilidad relativa comparando con los otros días similares %, tiempo sobre el 85 % de lo esperado %, peor caída 5m %, cobertura de telemetría %, cantidad de caídas anómalas y marca de día parcial (2026-02-11 termina a las 15:00:00 COT).",
       inputSchema: z.object({
         startDate: z.string().optional().describe("Fecha inicial YYYY-MM-DD"),
         endDate: z.string().optional().describe("Fecha final YYYY-MM-DD"),
@@ -292,7 +292,7 @@ export function buildQueryTools(traces: ToolExecutionTrace[]) {
         return {
           slots,
           weekendSampleNote:
-            "La muestra contiene solo 3 días de fin de semana (y cada línea base leave-one-day-out de fin de semana usa solo otros 2 días).",
+            "La muestra contiene solo 3 días de fin de semana (y al evaluar comparando con los otros días similares de fin de semana quedan solo otros 2 días).",
         };
       },
     }),

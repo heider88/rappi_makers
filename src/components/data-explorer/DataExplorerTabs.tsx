@@ -320,7 +320,7 @@ export function DataExplorerTabs({
                 <th className="py-2.5 px-3">Valor Máx. (Hora)</th>
                 <th className="py-2.5 px-3">Mín. Activo (Hora)</th>
                 <th className="py-2.5 px-3">Disp. Relativa</th>
-                <th className="py-2.5 px-3">SLA ≥85%</th>
+                <th className="py-2.5 px-3">Tiempo sobre el 85 % de lo esperado</th>
                 <th className="py-2.5 px-3">Peor Caída</th>
                 <th className="py-2.5 px-3">Caídas</th>
                 <th className="py-2.5 px-3 text-right">Filtro</th>

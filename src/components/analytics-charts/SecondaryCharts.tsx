@@ -122,7 +122,7 @@ function DailyTooltip({ active, payload }: DailyTooltipProps) {
           </span>
         </div>
         <div className="flex items-center justify-between gap-4">
-          <span className="text-slate-400">Cumplimiento SLA ≥85%:</span>
+          <span className="text-slate-400">Tiempo sobre el 85 % de lo esperado:</span>
           <span className="text-[#00E599] font-semibold">
             {formatPct(day.slaCompliancePct, 1)}
           </span>
@@ -337,7 +337,7 @@ export function SecondaryCharts({
             </span>
           </div>
           <p className="text-xs text-slate-400 mt-1">
-            Disponibilidad relativa promedio (%) y cumplimiento SLA ≥85% por jornada.{" "}
+            Disponibilidad relativa promedio (%) y tiempo sobre el 85 % de lo esperado por jornada.{" "}
             <span className="text-[#FFB020]">
               Nota: 2026-02-11 es un día parcial (corte 15:00 COT), promedio no comparable con días completos.
             </span>
@@ -354,7 +354,7 @@ export function SecondaryCharts({
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="w-2.5 h-1 rounded-full bg-[#00E599]" />
-              Cumplimiento SLA (%)
+              Tiempo sobre el 85 % de lo esperado (%)
             </span>
             <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#FFB020]/15 border border-[#FFB020]/35 text-[10px] text-[#FFB020]">
               11 Feb: Día parcial (hasta 15:00)

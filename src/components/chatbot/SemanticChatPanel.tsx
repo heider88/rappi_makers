@@ -186,7 +186,7 @@ export function SemanticChatPanel({
     {
       role: "assistant",
       content:
-        "Hola, soy el **Copiloto Semántico de Disponibilidad de Rappi**. Consulto directamente la capa tipada de telemetría (`67.141` muestras cada `10s` del valor de la métrica de tiendas visibles, línea base LODO, huecos y caídas anómalas) mediante **Tool Calling** (riesgo reducido: las cifras las calcula el código).\n\nPuedes usar una pregunta sugerida o hacer clic en **Preguntar a IA** sobre cualquier caída anómala de la tabla.",
+        "Hola, soy el **Copiloto Semántico de Disponibilidad de Rappi**. Consulto directamente la capa tipada de telemetría (`67.141` muestras cada `10s` del valor de la métrica de tiendas visibles, comparando con los otros días similares, huecos y caídas anómalas) mediante **Tool Calling** (riesgo reducido: las cifras las calcula el código).\n\nPuedes usar una pregunta sugerida o hacer clic en **Preguntar a IA** sobre cualquier caída anómala de la tabla.",
     },
   ]);
   const [input, setInput] = useState("");
@@ -496,7 +496,7 @@ export function SemanticChatPanel({
             value={input}
             onChange={(e) => setInput(e.target.value)}
             disabled={isSending}
-            placeholder="Pregunta por caídas, horarios, SLA o brechas…"
+            placeholder="Pregunta por caídas, horarios, máximos o huecos…"
             className="flex-1 h-10 rounded-xl bg-[#090A0F] border border-white/[0.1] focus:border-[#FF441F] px-3.5 text-xs text-white placeholder:text-slate-500 focus:outline-none transition-colors disabled:opacity-50"
           />
           <button

@@ -179,7 +179,7 @@ export function MainTimelineChart({
           <p className="text-xs text-slate-400 mt-0.5">
             {viewMode === "stores"
               ? "Comparación entre el valor de la métrica de tiendas visibles y la mediana esperada para cada bloque horario en Colombia (GMT-5). Valor de synthetic_monitoring_visible_stores (el CSV no aclara si son tiendas únicas)."
-              : "Índice porcentual normalizado contra la curva esperada del día. La línea punteada marca el umbral operativo SLA del 85%."}
+              : "Índice porcentual normalizado contra la curva esperada del día. La línea punteada marca el 85 % de lo esperado."}
           </p>
         </div>
 
@@ -233,7 +233,7 @@ export function MainTimelineChart({
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="w-3 h-0.5 border-t-2 border-dashed border-[#FF3B5C]" />
-              Umbral Crítico SLA (85%)
+              Referencia 85 % de lo esperado
             </span>
           </>
         )}
@@ -380,7 +380,7 @@ export function MainTimelineChart({
                   strokeWidth={1.5}
                   strokeDasharray="5 4"
                   label={{
-                    value: "SLA 85%",
+                    value: "85 % esperado",
                     position: "insideBottomRight",
                     fill: "#FF3B5C",
                     fontSize: 10,
