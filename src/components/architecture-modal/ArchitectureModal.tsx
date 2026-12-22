@@ -1,18 +1,7 @@
 "use client";
 
 import React, { useEffect } from "react";
-import {
-  X,
-  Database,
-  Layers,
-  Cpu,
-  ShieldCheck,
-  ArrowRight,
-  FileSpreadsheet,
-  Sparkles,
-  CheckCircle2,
-  Terminal,
-} from "lucide-react";
+import { X } from "lucide-react";
 import type { CleanAvailabilityDataset } from "@/types/availability";
 import { formatInt, formatPct } from "@/utils/formatters";
 
@@ -24,12 +13,12 @@ interface ArchitectureModalProps {
 
 const DEFAULT_AUDIT: CleanAvailabilityDataset["meta"]["cleaningAudit"] = {
   rawCsvFilesScanned: 201,
-  ignoredMacosxFiles: 201,
+  ignoredMacosxFiles: 0,
   exactDuplicateFilesRemoved: [
-    "2026-02-04_10-00 (1).csv",
-    "2026-02-06_14-00 (1).csv",
-    "2026-02-08_12-00 (1).csv",
-    "2026-02-09_16-00 (1).csv",
+    "AVAILABILITY-data (41).csv",
+    "AVAILABILITY-data (80).csv",
+    "AVAILABILITY-data - 2026-02-11T160224.727.csv",
+    "AVAILABILITY-data - 2026-02-11T162838.106.csv",
   ],
   rawObservationsTotal: 69128,
   overlappingObservationsDeduplicated: 1987,
@@ -42,7 +31,11 @@ const DEFAULT_AUDIT: CleanAvailabilityDataset["meta"]["cleaningAudit"] = {
   activeTelemetryCoveragePct: 99.25,
 };
 
-export function ArchitectureModal({ isOpen, onClose, meta }: ArchitectureModalProps) {
+export function ArchitectureModal({
+  isOpen,
+  onClose,
+  meta,
+}: ArchitectureModalProps) {
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -74,15 +67,14 @@ export function ArchitectureModal({ isOpen, onClose, meta }: ArchitectureModalPr
         {/* Header */}
         <div className="flex items-start justify-between gap-4 px-5 py-4 sm:px-7 sm:py-5 border-b border-white/[0.08]">
           <div>
-            <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-[#FF441F]/15 border border-[#FF441F]/30 text-[#FF6B4A] font-mono text-[11px] uppercase tracking-wider mb-1.5">
-              <Layers className="w-3.5 h-3.5" />
-              Next.js App Router Monolith · Single Source of Truth
+            <div className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#FF441F]/15 border border-[#FF441F]/30 text-[#FF6B4A] font-mono text-[11px] uppercase tracking-wider mb-1.5">
+              Next.js App Router Monolith · Capa de Consultas Compartida
             </div>
             <h2
               id="arch-modal-title"
               className="font-display text-lg sm:text-xl font-bold text-white tracking-tight"
             >
-              Arquitectura del Sistema & Auditoría de Limpieza de Datos
+              Arquitectura del Sistema y Auditoría de Limpieza de Datos
             </h2>
             <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
               Diseño unificado donde el Dashboard Visual y el Agente Conversacional IA consultan exactamente la misma capa analítica en TypeScript.
@@ -92,7 +84,7 @@ export function ArchitectureModal({ isOpen, onClose, meta }: ArchitectureModalPr
             type="button"
             onClick={onClose}
             className="p-2 rounded-xl bg-[#161924] hover:bg-white/10 text-slate-400 hover:text-white border border-white/[0.08] transition-colors"
-            aria-label="Cerrar modal"
+            aria-label="Cerrar ventana"
           >
             <X className="w-4 h-4" />
           </button>
@@ -101,23 +93,22 @@ export function ArchitectureModal({ isOpen, onClose, meta }: ArchitectureModalPr
         <div className="p-5 sm:p-7 space-y-6 max-h-[80vh] overflow-y-auto">
           {/* Architecture Flow Diagram */}
           <div>
-            <h3 className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-2">
-              <Cpu className="w-3.5 h-3.5 text-[#FF441F]" />
+            <h3 className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-3">
               1. Flujo Arquitectónico Monolítico (riesgo reducido: las cifras las calcula el código)
             </h3>
 
-            <div className="grid grid-cols-1 md:grid-cols-11 gap-2.5 items-stretch">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 items-stretch">
               {/* Step 1: UI */}
-              <div className="md:col-span-3 rounded-xl bg-[#161924] border border-white/[0.08] p-3.5 flex flex-col justify-between">
+              <div className="rounded-xl bg-[#161924] border border-white/[0.08] p-4 flex flex-col justify-between">
                 <div>
                   <span className="font-mono text-[10px] text-[#FF6B4A] uppercase tracking-wider">
-                    Frontend React 19
+                    Paso 1 · Frontend React 19
                   </span>
                   <h4 className="font-display font-semibold text-sm text-white mt-1">
-                    Observatorio UI + Chat
+                    Observatorio UI y Chat
                   </h4>
                   <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-                    Gráficas Recharts multi-resolución (`10s` a `1d`), explorador de incidentes y asistente semántico sincronizado con filtros activos.
+                    Gráficas Recharts multi-resolución (10s a 1d), explorador de caídas anómalas y asistente semántico sincronizado con filtros activos.
                   </p>
                 </div>
                 <div className="mt-3 pt-2 border-t border-white/[0.06] font-mono text-[10px] text-slate-400">
@@ -125,59 +116,43 @@ export function ArchitectureModal({ isOpen, onClose, meta }: ArchitectureModalPr
                 </div>
               </div>
 
-              {/* Arrow */}
-              <div className="hidden md:flex md:col-span-1 items-center justify-center text-slate-500">
-                <ArrowRight className="w-4 h-4 text-[#FF441F]" />
-              </div>
-
               {/* Step 2: API Routes */}
-              <div className="md:col-span-3 rounded-xl bg-[#161924] border border-white/[0.08] p-3.5 flex flex-col justify-between">
+              <div className="rounded-xl bg-[#161924] border border-white/[0.08] p-4 flex flex-col justify-between">
                 <div>
                   <span className="font-mono text-[10px] text-[#00E599] uppercase tracking-wider">
-                    Next.js Route Handlers
+                    Paso 2 · Next.js Route Handlers
                   </span>
                   <h4 className="font-display font-semibold text-sm text-white mt-1">
-                    API & Vercel AI SDK
+                    API y Vercel AI SDK
                   </h4>
                   <ul className="mt-1.5 space-y-1 text-xs text-slate-300 font-mono">
-                    <li className="flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#00E599]" />
-                      GET /api/metrics
-                    </li>
-                    <li className="flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#FF441F]" />
-                      POST /api/chat
-                    </li>
+                    <li>GET /api/metrics</li>
+                    <li>POST /api/chat</li>
                   </ul>
                   <p className="text-[11px] text-slate-400 mt-1.5 leading-relaxed">
-                    Llave Gemini segura en servidor + motor determinístico de respaldo local.
+                    Llave Gemini segura en servidor + Modo local, sin IA como respaldo determinístico.
                   </p>
                 </div>
                 <div className="mt-3 pt-2 border-t border-white/[0.06] font-mono text-[10px] text-slate-400">
-                  src/app/api/metrics & chat
+                  src/app/api/metrics y chat
                 </div>
-              </div>
-
-              {/* Arrow */}
-              <div className="hidden md:flex md:col-span-1 items-center justify-center text-slate-500">
-                <ArrowRight className="w-4 h-4 text-[#00E599]" />
               </div>
 
               {/* Step 3: Shared Query Layer + Clean JSON */}
-              <div className="md:col-span-3 rounded-xl bg-gradient-to-b from-[#161924] to-[#131722] border border-[#00E599]/25 p-3.5 flex flex-col justify-between">
+              <div className="rounded-xl bg-gradient-to-b from-[#161924] to-[#131722] border border-[#00E599]/25 p-4 flex flex-col justify-between">
                 <div>
                   <span className="font-mono text-[10px] text-sky-300 uppercase tracking-wider">
-                    Capa Compartida TS
+                    Paso 3 · Capa Compartida TS
                   </span>
                   <h4 className="font-display font-semibold text-sm text-white mt-1">
-                    Shared Query Engine + JSON Inmutable
+                    Capa de Consultas + JSON Inmutable
                   </h4>
                   <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-                    Consultas tipadas sobre los 18 segmentos contiguos de 10s, línea base horaria P50 (`baseline5m`), brechas e incidentes.
+                    Consultas tipadas sobre los 18 segmentos contiguos de 10s, línea base horaria comparando con los otros días similares, huecos y caídas anómalas.
                   </p>
                 </div>
                 <div className="mt-3 pt-2 border-t border-white/[0.06] font-mono text-[10px] text-[#00E599] break-words">
-                  src/server/query-layer/ → database/clean/availability-clean.json
+                  src/server/query-layer/ / database/clean/availability-clean.json
                 </div>
               </div>
             </div>
@@ -185,43 +160,33 @@ export function ArchitectureModal({ isOpen, onClose, meta }: ArchitectureModalPr
 
           {/* Data Cleaning Pipeline Audit */}
           <div>
-            <h3 className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-2">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#00E599]" />
-              2. Auditoría del Pipeline ETL & Higienización (`database/pipeline/prepare-data.ts`)
+            <h3 className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-3">
+              2. Auditoría del Pipeline ETL e Higienización (database/pipeline/prepare-data.ts)
             </h3>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div className="rounded-xl bg-[#161924] border border-white/[0.08] p-3.5">
-                <div className="flex items-center justify-between text-slate-400 text-xs">
-                  <span>Archivos CSV</span>
-                  <FileSpreadsheet className="w-3.5 h-3.5 text-[#FF441F]" />
-                </div>
+                <div className="text-slate-400 text-xs">Archivos CSV</div>
                 <div className="font-mono text-xl font-bold text-white mt-1 tabular-nums">
                   {formatInt(audit.rawCsvFilesScanned)}
                 </div>
                 <div className="font-mono text-[11px] text-slate-400 mt-1">
-                  +{formatInt(audit.ignoredMacosxFiles)} basura <code className="text-slate-300">__MACOSX</code> omitida
+                  {formatInt(audit.rawObservationsTotal)} celdas leídas
                 </div>
               </div>
 
               <div className="rounded-xl bg-[#161924] border border-white/[0.08] p-3.5">
-                <div className="flex items-center justify-between text-slate-400 text-xs">
-                  <span>Clones SHA-256</span>
-                  <Database className="w-3.5 h-3.5 text-[#FFB020]" />
-                </div>
+                <div className="text-slate-400 text-xs">Clones SHA-256</div>
                 <div className="font-mono text-xl font-bold text-[#FFB020] mt-1 tabular-nums">
                   -{formatInt(audit.exactDuplicateFilesRemoved.length)} archivos
                 </div>
                 <div className="font-mono text-[11px] text-slate-400 mt-1">
-                  Copias idénticas <code className="text-slate-300">(1).csv</code> descartadas
+                  Copias idénticas descartadas
                 </div>
               </div>
 
               <div className="rounded-xl bg-[#161924] border border-white/[0.08] p-3.5">
-                <div className="flex items-center justify-between text-slate-400 text-xs">
-                  <span>Traslapes de Borde</span>
-                  <CheckCircle2 className="w-3.5 h-3.5 text-sky-400" />
-                </div>
+                <div className="text-slate-400 text-xs">Traslapes de Borde</div>
                 <div className="font-mono text-xl font-bold text-sky-300 mt-1 tabular-nums">
                   {formatInt(audit.overlappingObservationsDeduplicated)}
                 </div>
@@ -231,15 +196,12 @@ export function ArchitectureModal({ isOpen, onClose, meta }: ArchitectureModalPr
               </div>
 
               <div className="rounded-xl bg-[#161924] border border-[#00E599]/30 p-3.5">
-                <div className="flex items-center justify-between text-slate-300 text-xs">
-                  <span>Muestras Limpias</span>
-                  <Sparkles className="w-3.5 h-3.5 text-[#00E599]" />
-                </div>
+                <div className="text-slate-300 text-xs">Muestras Limpias</div>
                 <div className="font-mono text-xl font-bold text-[#00E599] mt-1 tabular-nums">
                   {formatInt(audit.cleanUniqueObservations)}
                 </div>
                 <div className="font-mono text-[11px] text-slate-300 mt-1">
-                  Cobertura activa: {formatPct(audit.activeTelemetryCoveragePct, 2)}
+                  Cobertura intradía: {formatPct(audit.activeTelemetryCoveragePct, 2)}
                 </div>
               </div>
             </div>
@@ -248,27 +210,37 @@ export function ArchitectureModal({ isOpen, onClose, meta }: ArchitectureModalPr
           {/* Methodological Details */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
             <div className="rounded-xl bg-[#161924]/80 border border-white/[0.08] p-4">
-              <div className="flex items-center gap-2 text-xs font-semibold text-white mb-1.5">
-                <Terminal className="w-3.5 h-3.5 text-[#FF441F]" />
+              <div className="text-xs font-semibold text-white mb-1.5">
                 Disponibilidad Relativa a la Curva Diurna (GMT-5)
               </div>
               <p className="text-xs text-slate-400 leading-relaxed">
                 El valor de la métrica de tiendas visibles (<code className="text-slate-300">synthetic_monitoring_visible_stores</code>; el CSV no aclara si son tiendas únicas) sigue un ciclo diario de apertura (~06:10 COT) y cierre (~00:05 COT). Evaluar contra un umbral fijo generaría falsas alarmas cada mañana. Por ello calculamos la{" "}
-                <span className="text-slate-200 font-medium">mediana esperada por bloque de 5 minutos comparando con los otros días similares</span> y medimos el tiempo sobre el{" "}
+                <span className="text-slate-200 font-medium">
+                  mediana esperada por bloque de 5 minutos comparando con los otros días similares
+                </span>{" "}
+                y medimos el tiempo sobre el{" "}
                 <span className="font-mono text-[#00E599]">85 %</span> de lo esperado para esa hora.
               </p>
             </div>
 
             <div className="rounded-xl bg-[#161924]/80 border border-white/[0.08] p-4">
-              <div className="flex items-center gap-2 text-xs font-semibold text-white mb-1.5">
-                <Database className="w-3.5 h-3.5 text-[#FFB020]" />
+              <div className="text-xs font-semibold text-white mb-1.5">
                 Clasificación de Huecos y Brechas de Telemetría
               </div>
               <p className="text-xs text-slate-400 leading-relaxed">
                 El conjunto limpio se almacena sin pérdida en{" "}
-                <span className="font-mono text-slate-200">{audit.contiguous10sSegmentsCount} segmentos contiguos de 10s</span>, separando{" "}
-                <span className="font-mono text-slate-200">{audit.scheduledOvernightBlackouts} huecos nocturnos recurrentes</span> (~6h cada madrugada entre ~00:06 y ~06:11 COT) de{" "}
-                <span className="font-mono text-[#FFB020]">{audit.unplannedTelemetryGaps} brechas operativas no planificadas</span> (incluyendo la hora faltante de exportación del 08-Feb 19:00 COT).
+                <span className="font-mono text-slate-200">
+                  {audit.contiguous10sSegmentsCount} segmentos contiguos de 10s
+                </span>
+                , separando{" "}
+                <span className="font-mono text-slate-200">
+                  {audit.scheduledOvernightBlackouts} huecos nocturnos recurrentes
+                </span>{" "}
+                (~6h cada madrugada entre ~00:06 y ~06:11 COT) de{" "}
+                <span className="font-mono text-[#FFB020]">
+                  {audit.unplannedTelemetryGaps} brechas operativas intradía
+                </span>{" "}
+                (incluyendo la hora faltante de exportación del 08-Feb 19:00 COT).
               </p>
             </div>
           </div>
@@ -298,7 +270,7 @@ export function ArchitectureModal({ isOpen, onClose, meta }: ArchitectureModalPr
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-1.5 rounded-lg bg-[#FF441F] hover:bg-[#FF6B4A] text-white text-xs font-semibold transition-colors"
+            className="px-4 py-1.5 rounded-xl bg-[#FF441F] hover:bg-[#FF6B4A] text-white text-xs font-semibold transition-colors"
           >
             Entendido
           </button>

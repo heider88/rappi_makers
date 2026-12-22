@@ -14,7 +14,6 @@ import {
   Tooltip,
   ReferenceLine,
 } from "recharts";
-import { Sun, BarChart3, MousePointerClick } from "lucide-react";
 import type { DailySummaryRecord, DiurnalSlotPoint } from "@/types/availability";
 import { formatInt, formatPct, formatShortDate } from "@/utils/formatters";
 
@@ -213,8 +212,7 @@ export function SecondaryCharts({
       <div className="rounded-2xl bg-[#10121A] border border-white/[0.08] p-5 sm:p-6 shadow-xl shadow-black/30 flex flex-col justify-between">
         <div>
           <div className="flex items-center justify-between gap-2">
-            <h3 className="font-display text-sm sm:text-base font-bold text-white flex items-center gap-2">
-              <Sun className="w-4 h-4 text-[#FFB020]" />
+            <h3 className="font-display text-sm sm:text-base font-bold text-white">
               Perfil Diurno Operativo (Curva Típica Hora de Colombia)
             </h3>
             <span className="font-mono text-[10px] text-slate-400 px-2 py-0.5 rounded bg-[#161924] border border-white/[0.07]">
@@ -327,12 +325,10 @@ export function SecondaryCharts({
       <div className="rounded-2xl bg-[#10121A] border border-white/[0.08] p-5 sm:p-6 shadow-xl shadow-black/30 flex flex-col justify-between">
         <div>
           <div className="flex items-center justify-between gap-2 flex-wrap">
-            <h3 className="font-display text-sm sm:text-base font-bold text-white flex items-center gap-2">
-              <BarChart3 className="w-4 h-4 text-[#00E599]" />
+            <h3 className="font-display text-sm sm:text-base font-bold text-white">
               Desempeño y Disponibilidad por Día (01 Feb – 11 Feb)
             </h3>
-            <span className="inline-flex items-center gap-1 font-mono text-[10px] text-[#FF6B4A] px-2 py-0.5 rounded bg-[#FF441F]/10 border border-[#FF441F]/25">
-              <MousePointerClick className="w-3 h-3" />
+            <span className="font-mono text-[10px] text-[#FF6B4A] px-2 py-0.5 rounded bg-[#FF441F]/10 border border-[#FF441F]/25">
               Clic en barra para filtrar
             </span>
           </div>

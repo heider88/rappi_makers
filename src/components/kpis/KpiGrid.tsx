@@ -1,13 +1,6 @@
 "use client";
 
 import React from "react";
-import {
-  ShieldCheck,
-  TrendingUp,
-  Store,
-  AlertOctagon,
-  Radio,
-} from "lucide-react";
 import type { OverviewKpis } from "@/types/availability";
 import {
   extractTimeFromColombiaTs,
@@ -64,16 +57,11 @@ export function KpiGrid({ kpis, isLoading }: KpiGridProps) {
       <div className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(240px,1fr))]">
         {/* 1. Disponibilidad Relativa vs Curva Esperada */}
         <div className="relative overflow-hidden rounded-2xl bg-[#10121A] border border-white/[0.08] hover:border-[#00E599]/35 p-5 flex flex-col justify-between transition-colors">
-          <div className="flex items-start justify-between gap-2">
-            <span className="text-xs font-medium text-slate-300 leading-snug">
-              Disponibilidad Relativa vs Curva Esperada
-            </span>
-            <span className="p-1.5 rounded-lg bg-[#00E599]/10 text-[#00E599] shrink-0">
-              <ShieldCheck className="w-4 h-4" />
-            </span>
+          <div className="text-xs font-medium text-slate-300 leading-snug">
+            Disponibilidad Relativa vs Curva Esperada
           </div>
 
-          <div className="my-2">
+          <div className="my-2.5">
             <div
               className={`font-mono text-2xl sm:text-[26px] font-bold tracking-tight tabular-nums ${
                 availabilityHealthy ? "text-[#00E599]" : "text-[#FFB020]"
@@ -91,7 +79,7 @@ export function KpiGrid({ kpis, isLoading }: KpiGridProps) {
             </div>
           </div>
 
-          <div className="flex items-center justify-between gap-1 pt-1">
+          <div className="pt-1">
             <span
               className={`inline-flex items-center px-2 py-0.5 rounded-md border font-mono text-[11px] tabular-nums ${slaColor}`}
             >
@@ -102,16 +90,11 @@ export function KpiGrid({ kpis, isLoading }: KpiGridProps) {
 
         {/* 2. Valor máx. métrica tiendas visibles */}
         <div className="relative overflow-hidden rounded-2xl bg-[#10121A] border border-white/[0.08] hover:border-[#FF441F]/35 p-5 flex flex-col justify-between transition-colors">
-          <div className="flex items-start justify-between gap-2">
-            <span className="text-xs font-medium text-slate-300 leading-snug">
-              Valor máx. métrica tiendas visibles
-            </span>
-            <span className="p-1.5 rounded-lg bg-[#FF441F]/15 text-[#FF441F] shrink-0">
-              <TrendingUp className="w-4 h-4" />
-            </span>
+          <div className="text-xs font-medium text-slate-300 leading-snug">
+            Valor máx. métrica tiendas visibles
           </div>
 
-          <div className="my-2">
+          <div className="my-2.5">
             <div className="font-mono text-2xl sm:text-[26px] font-bold tracking-tight text-white tabular-nums">
               {formatInt(kpis.peakVisibleStores)}
             </div>
@@ -127,16 +110,11 @@ export function KpiGrid({ kpis, isLoading }: KpiGridProps) {
 
         {/* 3. Promedio Activo & Mínimo Operativo */}
         <div className="relative overflow-hidden rounded-2xl bg-[#10121A] border border-white/[0.08] hover:border-sky-400/35 p-5 flex flex-col justify-between transition-colors">
-          <div className="flex items-start justify-between gap-2">
-            <span className="text-xs font-medium text-slate-300 leading-snug">
-              Promedio & Mínimo Operativo
-            </span>
-            <span className="p-1.5 rounded-lg bg-sky-400/15 text-sky-300 shrink-0">
-              <Store className="w-4 h-4" />
-            </span>
+          <div className="text-xs font-medium text-slate-300 leading-snug">
+            Promedio y Mínimo Operativo
           </div>
 
-          <div className="my-2 flex items-baseline justify-between gap-2">
+          <div className="my-2.5 flex items-baseline justify-between gap-2">
             <div>
               <div className="font-mono text-2xl sm:text-[26px] font-bold tracking-tight text-white tabular-nums">
                 {formatInt(kpis.avgVisibleStores)}
@@ -168,16 +146,11 @@ export function KpiGrid({ kpis, isLoading }: KpiGridProps) {
 
         {/* 4. Caídas Anómalas Detectadas */}
         <div className="relative overflow-hidden rounded-2xl bg-[#10121A] border border-white/[0.08] hover:border-[#FF3B5C]/40 p-5 flex flex-col justify-between transition-colors">
-          <div className="flex items-start justify-between gap-2">
-            <span className="text-xs font-medium text-slate-300 leading-snug">
-              Caídas Anómalas Detectadas
-            </span>
-            <span className="p-1.5 rounded-lg bg-[#FF3B5C]/15 text-[#FF3B5C] shrink-0">
-              <AlertOctagon className="w-4 h-4" />
-            </span>
+          <div className="text-xs font-medium text-slate-300 leading-snug">
+            Caídas Anómalas Detectadas
           </div>
 
-          <div className="my-2 flex items-baseline justify-between gap-2">
+          <div className="my-2.5 flex items-baseline justify-between gap-2">
             <div className="font-mono text-2xl sm:text-[26px] font-bold tracking-tight text-white tabular-nums">
               {formatInt(kpis.incidentsTotal)}
             </div>
@@ -188,29 +161,24 @@ export function KpiGrid({ kpis, isLoading }: KpiGridProps) {
 
           <div className="pt-1 border-t border-white/[0.06] flex items-center gap-1.5 flex-wrap font-mono text-[10px] tabular-nums">
             <span className="px-1.5 py-0.5 rounded bg-[#FF3B5C]/15 text-[#FF3B5C] border border-[#FF3B5C]/30">
-              {kpis.criticalIncidents} crít
+              {kpis.criticalIncidents} críticas
             </span>
             <span className="px-1.5 py-0.5 rounded bg-[#FFB020]/15 text-[#FFB020] border border-[#FFB020]/30">
-              {kpis.majorIncidents} may
+              {kpis.majorIncidents} mayores
             </span>
             <span className="px-1.5 py-0.5 rounded bg-sky-400/15 text-sky-300 border border-sky-400/30">
-              {kpis.moderateIncidents} mod
+              {kpis.moderateIncidents} moderadas
             </span>
           </div>
         </div>
 
         {/* 5. Cobertura de Telemetría Activa */}
         <div className="relative overflow-hidden rounded-2xl bg-[#10121A] border border-white/[0.08] hover:border-white/20 p-5 flex flex-col justify-between transition-colors">
-          <div className="flex items-start justify-between gap-2">
-            <span className="text-xs font-medium text-slate-300 leading-snug">
-              Cobertura de Telemetría Activa
-            </span>
-            <span className="p-1.5 rounded-lg bg-white/[0.07] text-slate-200 shrink-0">
-              <Radio className="w-4 h-4 text-[#00E599]" />
-            </span>
+          <div className="text-xs font-medium text-slate-300 leading-snug">
+            Cobertura de Telemetría Activa
           </div>
 
-          <div className="my-2">
+          <div className="my-2.5">
             <div className="font-mono text-2xl sm:text-[26px] font-bold tracking-tight text-white tabular-nums">
               {formatPct(kpis.telemetryCoveragePct, 2)}
             </div>
@@ -221,7 +189,9 @@ export function KpiGrid({ kpis, isLoading }: KpiGridProps) {
 
           <div className="pt-1 border-t border-white/[0.06] font-mono text-[11px] text-slate-300 tabular-nums flex items-center justify-between">
             <span>Ventana activa:</span>
-            <span className="text-white font-semibold">{formatPct(kpis.activeHoursMonitored, 1).replace("%", " h")}</span>
+            <span className="text-white font-semibold">
+              {formatPct(kpis.activeHoursMonitored, 1).replace("%", " h")}
+            </span>
           </div>
         </div>
       </div>

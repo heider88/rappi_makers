@@ -12,7 +12,6 @@ import {
   Tooltip,
   ReferenceLine,
 } from "recharts";
-import { Activity, Percent, Layers } from "lucide-react";
 import type { Resolution, TimeSeriesPoint } from "@/types/availability";
 import {
   formatInt,
@@ -167,8 +166,7 @@ export function MainTimelineChart({
               Serie Temporal de Telemetría & Curva Esperada
             </h2>
             {effectiveResolution && (
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#161924] border border-white/[0.1] font-mono text-[11px] text-[#00E599]">
-                <Layers className="w-3 h-3" />
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#161924] border border-white/[0.1] font-mono text-[11px] text-[#00E599]">
                 Resolución efectiva: {effectiveResolution}
               </span>
             )}
@@ -188,25 +186,23 @@ export function MainTimelineChart({
           <button
             type="button"
             onClick={() => setViewMode("stores")}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
               viewMode === "stores"
                 ? "bg-[#FF441F] text-white shadow-sm"
                 : "text-slate-400 hover:text-white"
             }`}
           >
-            <Activity className="w-3.5 h-3.5" />
             Valor de la Métrica vs Línea Base
           </button>
           <button
             type="button"
             onClick={() => setViewMode("availability")}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
               viewMode === "availability"
                 ? "bg-[#00E599]/20 text-[#00E599] border border-[#00E599]/40"
                 : "text-slate-400 hover:text-white"
             }`}
           >
-            <Percent className="w-3.5 h-3.5" />
             Índice de Disponibilidad (%)
           </button>
         </div>

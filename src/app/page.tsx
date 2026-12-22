@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { AlertCircle, RefreshCw } from "lucide-react";
 import type {
   AvailabilityIncidentRecord,
   DashboardFilters,
@@ -226,16 +225,14 @@ export default function ObservatoryPage() {
 
             {errorMsg && (
               <div className="rounded-2xl bg-[#FF3B5C]/12 border border-[#FF3B5C]/35 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5 text-xs text-[#FF3B5C]">
-                  <AlertCircle className="w-4 h-4 shrink-0" />
-                  <span className="font-mono">{errorMsg}</span>
+                <div className="text-xs text-[#FF3B5C] font-mono">
+                  Error: {errorMsg}
                 </div>
                 <button
                   type="button"
                   onClick={() => setReloadNonce((n) => n + 1)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#161924] hover:bg-white/10 text-white border border-white/15 font-mono text-xs transition-colors"
+                  className="px-3 py-1.5 rounded-lg bg-[#161924] hover:bg-white/10 text-white border border-white/15 font-mono text-xs transition-colors"
                 >
-                  <RefreshCw className="w-3.5 h-3.5" />
                   Reintentar
                 </button>
               </div>

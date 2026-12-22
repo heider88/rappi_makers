@@ -1,17 +1,6 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import {
-  AlertTriangle,
-  CalendarDays,
-  DatabaseZap,
-  ZoomIn,
-  Sparkles,
-  Filter,
-  CheckCircle2,
-  Clock,
-  FileCheck2,
-} from "lucide-react";
 import type {
   AvailabilityIncidentRecord,
   CleanAvailabilityDataset,
@@ -92,7 +81,6 @@ export function DataExplorerTabs({
                 : "bg-[#161924] text-slate-300 hover:text-white border border-white/[0.06]"
             }`}
           >
-            <AlertTriangle className="w-3.5 h-3.5" />
             <span>Incidentes y Caídas</span>
             <span
               className={`px-1.5 py-0.5 rounded-md font-mono text-[10px] ${
@@ -114,7 +102,6 @@ export function DataExplorerTabs({
                 : "bg-[#161924] text-slate-300 hover:text-white border border-white/[0.06]"
             }`}
           >
-            <CalendarDays className="w-3.5 h-3.5" />
             <span>Resumen Diario</span>
             <span
               className={`px-1.5 py-0.5 rounded-md font-mono text-[10px] ${
@@ -136,8 +123,7 @@ export function DataExplorerTabs({
                 : "bg-[#161924] text-slate-300 hover:text-white border border-white/[0.06]"
             }`}
           >
-            <DatabaseZap className="w-3.5 h-3.5" />
-            <span>Brechas & Auditoría de Datos</span>
+            <span>Brechas y Auditoría de Datos</span>
             <span
               className={`px-1.5 py-0.5 rounded-md font-mono text-[10px] ${
                 activeTab === "gaps"
@@ -160,7 +146,7 @@ export function DataExplorerTabs({
         <div className="p-4 sm:p-5">
           {incidents.length === 0 ? (
             <div className="rounded-xl bg-[#161924]/50 border border-dashed border-white/10 py-10 text-center font-mono text-xs text-slate-400">
-              No se detectaron incidentes bajo los filtros actuales de fecha, franja o severidad.
+              No se detectaron caídas anómalas bajo los filtros actuales de fecha, franja o severidad.
             </div>
           ) : (
             <div className="overflow-x-auto">
@@ -168,9 +154,9 @@ export function DataExplorerTabs({
                 <thead>
                   <tr className="border-b border-white/[0.08] font-mono text-[10px] uppercase tracking-wider text-slate-400">
                     <th className="py-2.5 px-3">ID / Severidad</th>
-                    <th className="py-2.5 px-3">Fecha & Ventana (COT)</th>
-                    <th className="py-2.5 px-3">Duración</th>
-                    <th className="py-2.5 px-3">Pico Previo → Valle</th>
+                    <th className="py-2.5 px-3">Fecha y Ventana (COT)</th>
+                    <th className="py-2.5 px-3">Duración y Estado</th>
+                    <th className="py-2.5 px-3">Pico Previo a Valle</th>
                     <th className="py-2.5 px-3">Caída Valor Métrica</th>
                     <th className="py-2.5 px-3">% Caída vs Base</th>
                     <th className="py-2.5 px-3">Diagnóstico</th>
@@ -196,9 +182,8 @@ export function DataExplorerTabs({
                               {inc.id}
                             </span>
                             <span
-                              className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full border font-mono text-[10px] ${sev.badgeClass}`}
+                              className={`inline-flex items-center px-2 py-0.5 rounded-full border font-mono text-[10px] ${sev.badgeClass}`}
                             >
-                              <span className={`w-1.5 h-1.5 rounded-full ${sev.dotClass}`} />
                               {sev.label}
                             </span>
                           </div>
@@ -209,7 +194,7 @@ export function DataExplorerTabs({
                             {inc.dayOfWeek} {formatShortDate(inc.date)}
                           </div>
                           <div className="text-[11px] text-slate-300 mt-0.5">
-                            {extractTimeFromColombiaTs(inc.startColombia)} →{" "}
+                            {extractTimeFromColombiaTs(inc.startColombia)} a{" "}
                             {extractTimeFromColombiaTs(inc.endColombia)}
                           </div>
                           <div className="text-[10px] text-slate-400 mt-0.5">
@@ -221,9 +206,9 @@ export function DataExplorerTabs({
                           <div>{formatDurationMinutes(inc.durationMinutes)}</div>
                           <div className="text-[10px] text-slate-400 mt-0.5">
                             {inc.recovered ? (
-                              <span className="text-[#00E599]">Recuperado</span>
+                              <span className="text-[#00E599]">Estado: recuperado</span>
                             ) : (
-                              <span className="text-[#FFB020]">Previo a corte</span>
+                              <span className="text-[#FFB020]">Estado: previo a hueco</span>
                             )}
                           </div>
                         </td>
@@ -231,7 +216,7 @@ export function DataExplorerTabs({
                         <td className="py-3 px-3 align-top font-mono tabular-nums">
                           <div className="text-slate-200">
                             {formatInt(inc.preIncidentPeak)}{" "}
-                            <span className="text-slate-500">→</span>{" "}
+                            <span className="text-slate-500">a</span>{" "}
                             <span className={`font-bold ${sev.textClass}`}>
                               {formatInt(inc.troughVisibleStores)}
                             </span>
@@ -261,11 +246,8 @@ export function DataExplorerTabs({
 
                         <td className="py-3 px-3 align-top max-w-[260px]">
                           {(inc.lowBaselineConfidence || inc.isWeekend) && (
-                            <div className="mb-1.5 inline-flex items-start gap-1.5 px-2 py-1 rounded-lg bg-[#FFB020]/15 border border-[#FFB020]/40 font-mono text-[10px] text-[#FFB020] leading-snug">
-                              <AlertTriangle className="w-3 h-3 shrink-0 mt-0.5" />
-                              <span>
-                                Muestra fin de semana reducida (solo 2 días comparables en línea base)
-                              </span>
+                            <div className="mb-1.5 px-2 py-1 rounded-lg bg-[#FFB020]/15 border border-[#FFB020]/40 font-mono text-[10px] text-[#FFB020] leading-snug">
+                              Aviso: muestra fin de semana reducida (solo 2 días comparables en línea base)
                             </div>
                           )}
                           <p className="text-xs text-slate-300 leading-relaxed">
@@ -278,22 +260,20 @@ export function DataExplorerTabs({
                             <button
                               type="button"
                               onClick={() => onZoomIncident(inc.id)}
-                              className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg font-mono text-[11px] font-medium border transition-all ${
+                              className={`px-2.5 py-1.5 rounded-lg font-mono text-[11px] font-medium border transition-all ${
                                 isFocused
                                   ? "bg-[#FF441F] text-white border-[#FF441F]"
                                   : "bg-[#161924] hover:bg-[#1D2130] text-slate-200 hover:text-white border-white/[0.1]"
                               }`}
                             >
-                              <ZoomIn className="w-3 h-3 text-[#FF6B4A]" />
                               Zoom 10s
                             </button>
 
                             <button
                               type="button"
                               onClick={() => onAskAiAboutIncident(inc)}
-                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#FF441F]/15 hover:bg-[#FF441F]/25 text-[#FF6B4A] hover:text-white border border-[#FF441F]/35 font-mono text-[11px] font-medium transition-all"
+                              className="px-2.5 py-1.5 rounded-lg bg-[#FF441F]/15 hover:bg-[#FF441F]/25 text-[#FF6B4A] hover:text-white border border-[#FF441F]/35 font-mono text-[11px] font-medium transition-all"
                             >
-                              <Sparkles className="w-3 h-3" />
                               Preguntar a IA
                             </button>
                           </div>
@@ -343,7 +323,7 @@ export function DataExplorerTabs({
                         </span>
                         {day.isWeekend && (
                           <span className="px-1.5 py-0.5 rounded bg-white/[0.07] text-[10px] text-slate-300">
-                            FDS
+                            Fin de semana
                           </span>
                         )}
                         {day.isPartialDay && (
@@ -460,11 +440,11 @@ export function DataExplorerTabs({
                     <td className="py-2.5 px-3">
                       {day.incidentCount > 0 ? (
                         <span className="px-2 py-0.5 rounded-full bg-[#FF441F]/15 border border-[#FF441F]/35 text-[#FF6B4A] font-semibold">
-                          {day.incidentCount}
+                          {day.incidentCount} {day.incidentCount === 1 ? "caída" : "caídas"}
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 text-[#00E599]">
-                          <CheckCircle2 className="w-3.5 h-3.5" />0
+                        <span className="text-[#00E599]">
+                          0 (sin caídas)
                         </span>
                       )}
                     </td>
@@ -473,13 +453,12 @@ export function DataExplorerTabs({
                       <button
                         type="button"
                         onClick={() => onFilterSingleDate(day.date)}
-                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] border transition-colors ${
+                        className={`px-2.5 py-1 rounded-lg text-[11px] border transition-colors ${
                           isSelected
                             ? "bg-[#FF441F] text-white border-[#FF441F]"
                             : "bg-[#161924] hover:bg-white/10 text-slate-300 border-white/[0.1]"
                         }`}
                       >
-                        <Filter className="w-3 h-3" />
                         {isSelected ? "Día activo" : "Filtrar"}
                       </button>
                     </td>
@@ -489,8 +468,7 @@ export function DataExplorerTabs({
             </tbody>
           </table>
 
-          <div className="rounded-xl bg-[#FFB020]/10 border border-[#FFB020]/30 px-3.5 py-2.5 flex items-start gap-2.5 text-xs text-slate-200">
-            <AlertTriangle className="w-4 h-4 text-[#FFB020] shrink-0 mt-0.5" />
+          <div className="rounded-xl bg-[#FFB020]/10 border border-[#FFB020]/30 px-3.5 py-2.5 text-xs text-slate-200">
             <p className="leading-relaxed">
               <strong className="font-semibold text-[#FFB020]">
                 Advertencia sobre 2026-02-11 — Día parcial (hasta 15:00):
@@ -506,62 +484,52 @@ export function DataExplorerTabs({
       {/* TAB 3: GAPS & DATA CLEANING AUDIT */}
       {activeTab === "gaps" && (
         <div className="p-4 sm:p-5 space-y-4">
-          {/* Top Audit Strip */}
           {cleaningAudit && (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-              <div className="rounded-xl bg-[#161924] border border-white/[0.08] p-3.5 flex items-start gap-3">
-                <FileCheck2 className="w-4 h-4 text-[#00E599] shrink-0 mt-0.5" />
-                <div className="text-xs">
-                  <div className="font-semibold text-white">
-                    Deduplicación Exacta & Sin Conflictos
-                  </div>
-                  <p className="text-slate-400 mt-0.5 leading-relaxed">
-                    <span className="font-mono text-slate-200">
-                      {formatInt(cleaningAudit.rawCsvFilesScanned)} CSVs
-                    </span>{" "}
-                    procesados →{" "}
-                    <span className="font-mono text-[#FFB020]">
-                      {cleaningAudit.exactDuplicateFilesRemoved.length} clones SHA-256
-                    </span>{" "}
-                    y{" "}
-                    <span className="font-mono text-sky-300">
-                      {formatInt(cleaningAudit.overlappingObservationsDeduplicated)} traslapes
-                    </span>{" "}
-                    fusionados con{" "}
-                    <span className="font-mono text-[#00E599] font-semibold">
-                      {cleaningAudit.valueConflictsOnOverlap} discrepancias
-                    </span>
-                    .
-                  </p>
+              <div className="rounded-xl bg-[#161924] border border-white/[0.08] p-3.5 text-xs">
+                <div className="font-semibold text-white">
+                  Deduplicación Exacta y Sin Conflictos
                 </div>
+                <p className="text-slate-400 mt-0.5 leading-relaxed">
+                  <span className="font-mono text-slate-200">
+                    {formatInt(cleaningAudit.rawCsvFilesScanned)} CSVs
+                  </span>{" "}
+                  procesados a{" "}
+                  <span className="font-mono text-[#FFB020]">
+                    {cleaningAudit.exactDuplicateFilesRemoved.length} clones SHA-256
+                  </span>{" "}
+                  y{" "}
+                  <span className="font-mono text-sky-300">
+                    {formatInt(cleaningAudit.overlappingObservationsDeduplicated)} traslapes
+                  </span>{" "}
+                  fusionados con{" "}
+                  <span className="font-mono text-[#00E599] font-semibold">
+                    {cleaningAudit.valueConflictsOnOverlap} discrepancias
+                  </span>
+                  .
+                </p>
               </div>
 
-              <div className="rounded-xl bg-[#161924] border border-[#FF3B5C]/30 p-3.5 flex items-start gap-3">
-                <AlertTriangle className="w-4 h-4 text-[#FF3B5C] shrink-0 mt-0.5" />
-                <div className="text-xs">
-                  <div className="font-semibold text-white">
-                    Hallazgo Crítico: Hora Faltante 08-Feb 19:00 COT
-                  </div>
-                  <p className="text-slate-400 mt-0.5 leading-relaxed">
-                    Brecha de{" "}
-                    <span className="font-mono text-[#FF3B5C] font-semibold">59m 40s</span>{" "}
-                    (19:00:00 → 19:59:40, ~357 muestras) justo tras la caída vespertina del domingo 8 de febrero, más 6 micro-cortes intradía de 20s–50s.
-                  </p>
+              <div className="rounded-xl bg-[#161924] border border-[#FF3B5C]/30 p-3.5 text-xs">
+                <div className="font-semibold text-white">
+                  Hallazgo Crítico: Hora Faltante 08-Feb 19:00 COT
                 </div>
+                <p className="text-slate-400 mt-0.5 leading-relaxed">
+                  Brecha de{" "}
+                  <span className="font-mono text-[#FF3B5C] font-semibold">59m 40s</span>{" "}
+                  (19:00:00 a 19:59:40, ~357 muestras) justo tras la caída vespertina del domingo 8 de febrero, más 6 micro-cortes intradía.
+                </p>
               </div>
 
-              <div className="rounded-xl bg-[#161924] border border-white/[0.08] p-3.5 flex items-start gap-3">
-                <Clock className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
-                <div className="text-xs">
-                  <div className="font-semibold text-white">
-                    Huecos Nocturnos Recurrentes (~00:06–06:11 COT)
-                  </div>
-                  <p className="text-slate-400 mt-0.5 leading-relaxed">
-                    La serie registra intervalos sin muestras cada madrugada entre{" "}
-                    <span className="font-mono text-slate-200">~00:06 y ~06:11 COT</span> (
-                    {cleaningAudit.scheduledOvernightBlackouts} huecos nocturnos recurrentes; el CSV no documenta si fueron programados).
-                  </p>
+              <div className="rounded-xl bg-[#161924] border border-white/[0.08] p-3.5 text-xs">
+                <div className="font-semibold text-white">
+                  Huecos Nocturnos Recurrentes (~00:06–06:11 COT)
                 </div>
+                <p className="text-slate-400 mt-0.5 leading-relaxed">
+                  La serie registra intervalos sin muestras cada madrugada entre{" "}
+                  <span className="font-mono text-slate-200">~00:06 y ~06:11 COT</span> (
+                  {cleaningAudit.scheduledOvernightBlackouts} huecos nocturnos recurrentes; el CSV no documenta si fueron programados).
+                </p>
               </div>
             </div>
           )}
@@ -617,7 +585,7 @@ export function DataExplorerTabs({
                   <th className="py-2.5 px-3">Reanudación (COT)</th>
                   <th className="py-2.5 px-3">Duración</th>
                   <th className="py-2.5 px-3">Puntos Faltantes</th>
-                  <th className="py-2.5 px-3">Valor Métrica Antes → Después</th>
+                  <th className="py-2.5 px-3">Valor Métrica Antes a Después</th>
                   <th className="py-2.5 px-3">Explicación Técnica</th>
                 </tr>
               </thead>
@@ -646,7 +614,7 @@ export function DataExplorerTabs({
                         {formatInt(gap.missingPoints)}
                       </td>
                       <td className="py-2.5 px-3 align-top font-mono text-slate-300 tabular-nums">
-                        {formatInt(gap.valueBefore)} → {formatInt(gap.valueAfter)}
+                        {formatInt(gap.valueBefore)} a {formatInt(gap.valueAfter)}
                       </td>
                       <td className="py-2.5 px-3 align-top text-slate-300 max-w-[290px] leading-relaxed">
                         {gap.explanation}

@@ -1,16 +1,6 @@
 "use client";
 
 import React from "react";
-import {
-  Calendar,
-  Clock,
-  SlidersHorizontal,
-  ZoomIn,
-  XCircle,
-  RotateCcw,
-  AlertTriangle,
-  Gauge,
-} from "lucide-react";
 import type {
   AvailabilityIncidentRecord,
   DashboardFilters,
@@ -74,7 +64,8 @@ export function FilterControlBar({
   onUpdateFilters,
   onExitIncidentZoom,
 }: FilterControlBarProps) {
-  const dates = availableDates && availableDates.length > 0 ? availableDates : DEFAULT_DATES;
+  const dates =
+    availableDates && availableDates.length > 0 ? availableDates : DEFAULT_DATES;
   const minDate = dates[0];
   const maxDate = dates[dates.length - 1];
 
@@ -96,9 +87,13 @@ export function FilterControlBar({
 
   const isPresetInc8 = filters.focusIncidentId === "inc-8";
   const isPresetFeb08 =
-    !filters.focusIncidentId && startDate === "2026-02-08" && endDate === "2026-02-08";
+    !filters.focusIncidentId &&
+    startDate === "2026-02-08" &&
+    endDate === "2026-02-08";
   const isPresetFeb02 =
-    !filters.focusIncidentId && startDate === "2026-02-02" && endDate === "2026-02-02";
+    !filters.focusIncidentId &&
+    startDate === "2026-02-02" &&
+    endDate === "2026-02-02";
 
   const handleStartDateChange = (nextStart: string) => {
     const adjustedEnd = nextStart > endDate ? nextStart : endDate;
@@ -125,8 +120,7 @@ export function FilterControlBar({
       {/* Quick Investigation Scenario Presets */}
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/[0.06]">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-slate-400 mr-1">
-            <SlidersHorizontal className="w-3.5 h-3.5 text-[#FF441F]" />
+          <span className="font-mono text-[11px] uppercase tracking-wider text-slate-400 mr-1">
             Escenarios rápidos:
           </span>
 
@@ -171,7 +165,7 @@ export function FilterControlBar({
                 : "bg-[#161924] border-white/[0.08] text-slate-300 hover:text-white hover:border-[#FF3B5C]/40"
             }`}
           >
-            🔥 Caída anómala 10-Feb (Zoom 10s)
+            Caída anómala 10-Feb (Zoom 10s)
           </button>
 
           <button
@@ -193,7 +187,7 @@ export function FilterControlBar({
                 : "bg-[#161924] border-white/[0.08] text-slate-300 hover:text-white hover:border-[#FFB020]/40"
             }`}
           >
-            ⚡ Caída anómala + Hueco 08-Feb
+            Caída anómala + Hueco 08-Feb
           </button>
 
           <button
@@ -215,7 +209,7 @@ export function FilterControlBar({
                 : "bg-[#161924] border-white/[0.08] text-slate-300 hover:text-white hover:border-sky-400/40"
             }`}
           >
-            📉 Caída anómala Lunes 02-Feb
+            Caída anómala Lunes 02-Feb
           </button>
         </div>
 
@@ -233,9 +227,8 @@ export function FilterControlBar({
                 focusIncidentId: undefined,
               })
             }
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/[0.04] hover:bg-white/[0.09] text-slate-300 text-xs font-mono transition-colors"
+            className="px-2.5 py-1 rounded-lg bg-white/[0.04] hover:bg-white/[0.09] text-slate-300 text-xs font-mono transition-colors"
           >
-            <RotateCcw className="w-3 h-3" />
             Restablecer
           </button>
         )}
@@ -245,8 +238,7 @@ export function FilterControlBar({
       <div className="grid gap-3.5 [grid-template-columns:repeat(auto-fit,minmax(170px,1fr))]">
         {/* Start Date */}
         <label className="flex flex-col gap-1">
-          <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400 flex items-center gap-1">
-            <Calendar className="w-3 h-3 text-[#FF441F]" />
+          <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
             Fecha Inicio
           </span>
           <select
@@ -264,8 +256,7 @@ export function FilterControlBar({
 
         {/* End Date */}
         <label className="flex flex-col gap-1">
-          <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400 flex items-center gap-1">
-            <Calendar className="w-3 h-3 text-[#FF441F]" />
+          <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
             Fecha Fin
           </span>
           <select
@@ -283,8 +274,7 @@ export function FilterControlBar({
 
         {/* Time Slot */}
         <label className="flex flex-col gap-1">
-          <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400 flex items-center gap-1">
-            <Clock className="w-3 h-3 text-[#00E599]" />
+          <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
             Franja Horaria
           </span>
           <select
@@ -328,10 +318,7 @@ export function FilterControlBar({
         {/* Resolution */}
         <label className="flex flex-col gap-1">
           <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400 flex items-center justify-between">
-            <span className="inline-flex items-center gap-1">
-              <Gauge className="w-3 h-3 text-sky-400" />
-              Resolución
-            </span>
+            <span>Resolución</span>
             {effectiveResolution && (
               <span className="text-[10px] text-[#00E599]">({effectiveResolution})</span>
             )}
@@ -358,8 +345,7 @@ export function FilterControlBar({
 
         {/* Incident Severity */}
         <label className="flex flex-col gap-1">
-          <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400 flex items-center gap-1">
-            <AlertTriangle className="w-3 h-3 text-[#FFB020]" />
+          <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
             Severidad Inc.
           </span>
           <select
@@ -382,59 +368,56 @@ export function FilterControlBar({
 
       {/* Active Incident Zoom Banner */}
       {filters.focusIncidentId && (
-        <div className="rounded-xl bg-gradient-to-r from-[#FF3B5C]/15 via-[#FF441F]/10 to-[#161924] border border-[#FF3B5C]/35 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-3 animate-fade-up">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#FF3B5C]/20 border border-[#FF3B5C]/40 text-[#FF3B5C]">
-              <ZoomIn className="w-4 h-4" />
-            </span>
-            <div className="text-xs min-w-0">
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="font-mono font-semibold text-white">
-                  MODO INSPECCIÓN DE CAÍDA ANÓMALA ({filters.focusIncidentId.toUpperCase()})
+        <div className="rounded-xl bg-gradient-to-r from-[#FF3B5C]/15 via-[#FF441F]/10 to-[#161924] border border-[#FF3B5C]/35 px-4 py-3 flex flex-wrap items-center justify-between gap-3 animate-fade-up">
+          <div className="text-xs min-w-0">
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="font-mono font-semibold text-white">
+                MODO INSPECCIÓN DE CAÍDA ANÓMALA ({filters.focusIncidentId.toUpperCase()})
+              </span>
+              {focusedIncident && (
+                <span
+                  className={`px-2 py-0.5 rounded-full border font-mono text-[10px] ${
+                    getSeverityConfig(focusedIncident.severity).badgeClass
+                  }`}
+                >
+                  {getSeverityConfig(focusedIncident.severity).label}
                 </span>
-                {focusedIncident && (
-                  <span
-                    className={`px-2 py-0.5 rounded-full border font-mono text-[10px] ${
-                      getSeverityConfig(focusedIncident.severity).badgeClass
-                    }`}
-                  >
-                    {getSeverityConfig(focusedIncident.severity).label}
+              )}
+              {focusedIncident &&
+                (focusedIncident.lowBaselineConfidence ||
+                  focusedIncident.isWeekend) && (
+                  <span className="px-2 py-0.5 rounded-full bg-[#FFB020]/15 border border-[#FFB020]/40 font-mono text-[10px] text-[#FFB020]">
+                    Muestra fin de semana reducida (solo 2 días comparables en línea base)
                   </span>
                 )}
-                {focusedIncident &&
-                  (focusedIncident.lowBaselineConfidence || focusedIncident.isWeekend) && (
-                    <span className="px-2 py-0.5 rounded-full bg-[#FFB020]/15 border border-[#FFB020]/40 font-mono text-[10px] text-[#FFB020]">
-                      Muestra fin de semana reducida (solo 2 días comparables en línea base)
-                    </span>
-                  )}
-                {isLoading && (
-                  <span className="font-mono text-[11px] text-slate-400">Actualizando…</span>
-                )}
-              </div>
-              {focusedIncident ? (
-                <p className="font-mono text-[11px] text-slate-300 mt-0.5 truncate">
-                  {focusedIncident.dayOfWeek} {formatShortDate(focusedIncident.date)} ·{" "}
-                  {extractTimeFromColombiaTs(focusedIncident.startColombia)} →{" "}
-                  {extractTimeFromColombiaTs(focusedIncident.endColombia)} COT · Valle:{" "}
-                  <span className="text-[#FF3B5C] font-semibold">
-                    valor métrica {formatInt(focusedIncident.troughVisibleStores)} (-
-                    {formatPct(focusedIncident.maxDropVsBaselinePct)})
-                  </span>
-                </p>
-              ) : (
-                <p className="font-mono text-[11px] text-slate-300 mt-0.5">
-                  Ventana ampliada de alta resolución (10s) centrada alrededor del evento seleccionado.
-                </p>
+              {isLoading && (
+                <span className="font-mono text-[11px] text-slate-400">
+                  Actualizando…
+                </span>
               )}
             </div>
+            {focusedIncident ? (
+              <p className="font-mono text-[11px] text-slate-300 mt-1 truncate">
+                {focusedIncident.dayOfWeek} {formatShortDate(focusedIncident.date)} ·{" "}
+                {extractTimeFromColombiaTs(focusedIncident.startColombia)} a{" "}
+                {extractTimeFromColombiaTs(focusedIncident.endColombia)} COT · Valle:{" "}
+                <span className="text-[#FF3B5C] font-semibold">
+                  valor métrica {formatInt(focusedIncident.troughVisibleStores)} (-
+                  {formatPct(focusedIncident.maxDropVsBaselinePct)})
+                </span>
+              </p>
+            ) : (
+              <p className="font-mono text-[11px] text-slate-300 mt-1">
+                Ventana ampliada de alta resolución (10s) centrada alrededor del evento seleccionado.
+              </p>
+            )}
           </div>
 
           <button
             type="button"
             onClick={onExitIncidentZoom}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#161924] hover:bg-white/10 text-white border border-white/15 font-mono text-xs transition-colors shrink-0"
+            className="px-3 py-1.5 rounded-lg bg-[#161924] hover:bg-white/10 text-white border border-white/15 font-mono text-xs transition-colors shrink-0"
           >
-            <XCircle className="w-3.5 h-3.5 text-[#FF3B5C]" />
             Salir de Zoom
           </button>
         </div>

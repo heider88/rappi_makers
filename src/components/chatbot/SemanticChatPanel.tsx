@@ -1,17 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import {
-  Bot,
-  Send,
-  Sparkles,
-  Terminal,
-  ChevronDown,
-  ChevronRight,
-  Trash2,
-  AlertTriangle,
-  Loader2,
-} from "lucide-react";
+import { ArrowUp, ChevronDown } from "lucide-react";
 import type {
   ChatMessage,
   DashboardFilters,
@@ -19,10 +9,10 @@ import type {
 } from "@/types/availability";
 
 const STARTER_PROMPTS = [
-  "¿Cuál fue la caída anómala más grave y cuánto bajó el valor de la métrica de tiendas visibles?",
-  "¿Qué ocurrió el domingo 8 de febrero en la tarde y qué muestra el hueco de una hora?",
+  "¿Cuál fue la caída anómala más grave de disponibilidad y cuánto bajó el valor de la métrica?",
+  "¿Qué ocurrió el domingo 8 de febrero en la tarde y por qué falta una hora de datos?",
   "Compara el comportamiento entre semana vs fin de semana",
-  "¿Cuál fue el día completo más estable y cuándo se alcanzó el valor máximo de la métrica de tiendas visibles?",
+  "¿Cuál fue el día más estable y cuándo se alcanzó el valor máximo de la métrica?",
 ];
 
 export interface ExternalPromptTrigger {
@@ -35,10 +25,6 @@ interface SemanticChatPanelProps {
   externalPrompt: ExternalPromptTrigger | null;
 }
 
-/**
- * Lightweight Markdown-lite renderer for bold (**text**), inline code (`code`),
- * headings, and bullet/numbered lists without external markdown dependencies.
- */
 function renderInlineTokens(text: string): React.ReactNode[] {
   const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
   return parts.map((part, idx) => {
@@ -84,18 +70,21 @@ function FormattedMarkdownLite({ content }: { content: string }) {
 
   lines.forEach((rawLine, idx) => {
     const line = rawLine.trim();
-    if (!line) {
+    if (!line || line === "---") {
       flushList(`${idx}`);
       return;
     }
 
-    const bulletMatch = line.match(/^[-*•]\s+(.*)$/);
+    const bulletMatch = line.match(/^[-*]\s+(.*)$/);
     const numberedMatch = line.match(/^\d+\.\s+(.*)$/);
 
     if (bulletMatch || numberedMatch) {
       const itemText = (bulletMatch ? bulletMatch[1] : numberedMatch?.[1]) ?? "";
       listItems.push(
-        <li key={`li-${idx}`} className="text-xs sm:text-[13px] text-slate-200 leading-relaxed">
+        <li
+          key={`li-${idx}`}
+          className="text-xs sm:text-[13px] text-slate-200 leading-relaxed"
+        >
           {renderInlineTokens(itemText)}
         </li>
       );
@@ -104,7 +93,11 @@ function FormattedMarkdownLite({ content }: { content: string }) {
 
     flushList(`${idx}`);
 
-    if (line.startsWith("### ") || line.startsWith("## ") || line.startsWith("# ")) {
+    if (
+      line.startsWith("### ") ||
+      line.startsWith("## ") ||
+      line.startsWith("# ")
+    ) {
       const headingText = line.replace(/^#{1,3}\s+/, "");
       blocks.push(
         <h4
@@ -118,7 +111,10 @@ function FormattedMarkdownLite({ content }: { content: string }) {
     }
 
     blocks.push(
-      <p key={`p-${idx}`} className="text-xs sm:text-[13px] text-slate-200 leading-relaxed my-1.5">
+      <p
+        key={`p-${idx}`}
+        className="text-xs sm:text-[13px] text-slate-200 leading-relaxed my-1.5"
+      >
         {renderInlineTokens(line)}
       </p>
     );
@@ -136,19 +132,20 @@ function ToolTraceBadge({ trace }: { trace: ToolExecutionTrace }) {
       <button
         type="button"
         onClick={() => setExpanded((prev) => !prev)}
+        aria-expanded={expanded}
+        aria-label={`Desplegar detalle de herramienta ${trace.toolName}`}
         className="w-full px-2.5 py-1.5 flex items-center justify-between gap-2 text-left hover:bg-white/[0.04] transition-colors"
       >
-        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#00E599] truncate">
-          <Terminal className="w-3 h-3 shrink-0 text-[#FF441F]" />
-          <span className="font-semibold">{trace.toolName}</span>
+        <span className="font-mono text-[11px] font-semibold text-[#00E599] truncate">
+          {trace.toolName}
         </span>
         <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-slate-400 shrink-0">
           <span>{trace.durationMs}ms</span>
-          {expanded ? (
-            <ChevronDown className="w-3 h-3" />
-          ) : (
-            <ChevronRight className="w-3 h-3" />
-          )}
+          <ChevronDown
+            className={`w-3.5 h-3.5 transition-transform ${
+              expanded ? "rotate-180" : ""
+            }`}
+          />
         </span>
       </button>
 
@@ -178,6 +175,12 @@ interface ChatApiResponse {
   error?: string;
 }
 
+interface ChatStatusResponse {
+  mode: "gemini-tool-calling" | "deterministic-fallback";
+  label?: string;
+  configuredModel?: string;
+}
+
 export function SemanticChatPanel({
   activeFilters,
   externalPrompt,
@@ -194,7 +197,8 @@ export function SemanticChatPanel({
   const [engineMode, setEngineMode] = useState<
     "gemini-tool-calling" | "deterministic-fallback" | null
   >(null);
-  const [configuredModel, setConfiguredModel] = useState<string>("gemini-3.8-flash");
+  const [configuredModel, setConfiguredModel] =
+    useState<string>("gemini-3.8-flash");
   const [modelUsed, setModelUsed] = useState<string>("");
 
   const messagesRef = useRef<ChatMessage[]>(messages);
@@ -209,26 +213,34 @@ export function SemanticChatPanel({
 
   useEffect(() => {
     let active = true;
-    async function checkEngineStatus() {
+    const controller = new AbortController();
+
+    async function checkChatStatus() {
       try {
-        const res = await fetch("/api/chat", { method: "GET" });
+        const res = await fetch("/api/chat", {
+          method: "GET",
+          signal: controller.signal,
+        });
         if (!res.ok) return;
-        const status = (await res.json()) as {
-          mode?: "gemini-tool-calling" | "deterministic-fallback";
-          label?: string;
-          configuredModel?: string;
-        };
+        const status = (await res.json()) as ChatStatusResponse;
         if (!active) return;
+
         if (status.mode) setEngineMode(status.mode);
         if (status.configuredModel) setConfiguredModel(status.configuredModel);
-        if (status.label) setModelUsed(status.label);
+        if (status.label) {
+          setModelUsed(status.label);
+        } else if (status.configuredModel) {
+          setModelUsed(status.configuredModel);
+        }
       } catch {
-        // Keep null until first chat request resolves mode
+        // Silent mount probe
       }
     }
-    void checkEngineStatus();
+
+    void checkChatStatus();
     return () => {
       active = false;
+      controller.abort();
     };
   }, []);
 
@@ -277,15 +289,7 @@ export function SemanticChatPanel({
       }
 
       setEngineMode(data.mode ?? null);
-      if (data.modelUsed) {
-        setModelUsed(data.modelUsed);
-        if (data.mode === "gemini-tool-calling") {
-          const cleanModel = data.modelUsed
-            .replace(/^ai-sdk\/google\s*·\s*/i, "")
-            .trim();
-          if (cleanModel) setConfiguredModel(cleanModel);
-        }
-      }
+      if (data.modelUsed) setModelUsed(data.modelUsed);
 
       const assistantMsg: ChatMessage = {
         role: "assistant",
@@ -326,7 +330,7 @@ export function SemanticChatPanel({
       {
         role: "assistant",
         content:
-          "Conversación reiniciada. Sigo sincronizado con tus filtros activos del dashboard. ¿Qué anomalía, jornada o patrón horario deseas analizar?",
+          "Conversación reiniciada. Sigo sincronizado con tus filtros activos del dashboard. ¿Qué caída anómala, jornada o patrón horario deseas analizar?",
       },
     ]);
   };
@@ -344,32 +348,24 @@ export function SemanticChatPanel({
 
       {/* Header */}
       <div className="px-4 py-3 border-b border-white/[0.08] bg-[#12151F] flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2.5 min-w-0">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#FF441F]/15 border border-[#FF441F]/35 text-[#FF441F]">
-            <Bot className="w-4 h-4" />
-          </div>
-          <div className="min-w-0">
-            <h2 className="font-display text-sm font-bold text-white truncate">
-              Copiloto IA de Telemetría
-            </h2>
-            <div className="flex items-center gap-1.5 mt-0.5">
-              {engineMode === "gemini-tool-calling" ? (
-                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[#00E599]/15 border border-[#00E599]/35 font-mono text-[10px] sm:text-[11px] font-medium text-[#00E599]">
-                  <Sparkles className="w-2.5 h-2.5 shrink-0" />
-                  IA activa · {configuredModel || "gemini-3.8-flash"}
-                </span>
-              ) : engineMode === "deterministic-fallback" ? (
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#FFB020]/20 border border-[#FFB020]/55 font-mono text-[10px] sm:text-[11px] font-semibold text-[#FFB020] shadow-sm shadow-[#FFB020]/10">
-                  <AlertTriangle className="w-3 h-3 shrink-0 text-[#FFB020]" />
-                  Modo local, sin IA
-                </span>
-              ) : (
-                <span className="inline-flex items-center gap-1 font-mono text-[10px] text-slate-400">
-                  <span className="w-1.5 h-1.5 rounded-full bg-slate-400 animate-pulse" />
-                  Verificando motor analítico…
-                </span>
-              )}
-            </div>
+        <div className="min-w-0">
+          <h2 className="font-display text-sm font-bold text-white truncate">
+            Copiloto IA de Telemetría
+          </h2>
+          <div className="flex items-center gap-1.5 mt-1">
+            {engineMode === "gemini-tool-calling" ? (
+              <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-[#00E599]/15 border border-[#00E599]/35 font-mono text-[10px] sm:text-[11px] font-medium text-[#00E599]">
+                IA activa · {configuredModel || "gemini-3.8-flash"}
+              </span>
+            ) : engineMode === "deterministic-fallback" ? (
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-[#FFB020]/20 border border-[#FFB020]/55 font-mono text-[10px] sm:text-[11px] font-semibold text-[#FFB020]">
+                Modo local, sin IA
+              </span>
+            ) : (
+              <span className="font-mono text-[10px] text-slate-400">
+                Estado: verificando motor analítico…
+              </span>
+            )}
           </div>
         </div>
 
@@ -378,10 +374,9 @@ export function SemanticChatPanel({
             type="button"
             onClick={handleResetChat}
             disabled={isSending}
-            title="Limpiar conversación"
-            className="p-1.5 rounded-lg bg-[#161924] hover:bg-white/10 text-slate-400 hover:text-white border border-white/[0.08] transition-colors disabled:opacity-40"
+            className="px-2.5 py-1.5 rounded-lg bg-[#161924] hover:bg-white/10 text-slate-300 hover:text-white border border-white/[0.08] font-mono text-xs transition-colors disabled:opacity-40 shrink-0"
           >
-            <Trash2 className="w-3.5 h-3.5" />
+            Borrar chat
           </button>
         )}
       </div>
@@ -393,13 +388,13 @@ export function SemanticChatPanel({
           <span className="text-slate-200">
             {activeFilters.focusIncidentId
               ? `Zoom ${activeFilters.focusIncidentId}`
-              : `${activeFilters.startDate ?? "2026-02-01"} → ${
+              : `${activeFilters.startDate ?? "2026-02-01"} a ${
                   activeFilters.endDate ?? "2026-02-11"
                 }`}
           </span>
         </span>
         {modelUsed && (
-          <span className="text-slate-500 truncate max-w-[130px]" title={modelUsed}>
+          <span className="text-slate-500 truncate max-w-[140px]" title={modelUsed}>
             {modelUsed}
           </span>
         )}
@@ -427,22 +422,24 @@ export function SemanticChatPanel({
                 }`}
               >
                 {isUser ? (
-                  <p className="text-xs sm:text-[13px] leading-relaxed">{msg.content}</p>
+                  <p className="text-xs sm:text-[13px] leading-relaxed">
+                    {msg.content}
+                  </p>
                 ) : (
                   <FormattedMarkdownLite content={msg.content} />
                 )}
 
-                {/* Tool Execution Traces */}
                 {!isUser && msg.toolTraces && msg.toolTraces.length > 0 && (
                   <div className="mt-3 pt-2.5 border-t border-white/[0.08] space-y-1.5">
-                    <div className="flex items-center justify-between font-mono text-[10px] text-slate-400">
-                      <span>
-                        Tools ejecutadas ({msg.toolTraces.length}) · Clic para inspeccionar:
-                      </span>
+                    <div className="font-mono text-[10px] text-slate-400">
+                      Tools ejecutadas ({msg.toolTraces.length}) · Clic para desplegar:
                     </div>
                     <div className="space-y-1">
                       {msg.toolTraces.map((trace, tIdx) => (
-                        <ToolTraceBadge key={`${trace.toolName}-${tIdx}`} trace={trace} />
+                        <ToolTraceBadge
+                          key={`${trace.toolName}-${tIdx}`}
+                          trace={trace}
+                        />
                       ))}
                     </div>
                   </div>
@@ -454,9 +451,8 @@ export function SemanticChatPanel({
 
         {isSending && (
           <div className="flex items-start animate-fade-up">
-            <div className="rounded-2xl rounded-bl-sm bg-[#161924] border border-white/[0.08] px-3.5 py-2.5 flex items-center gap-2 font-mono text-xs text-slate-300">
-              <Loader2 className="w-3.5 h-3.5 text-[#FF441F] animate-spin" />
-              <span>Ejecutando herramientas sobre telemetría…</span>
+            <div className="rounded-2xl rounded-bl-sm bg-[#161924] border border-white/[0.08] px-3.5 py-2.5 font-mono text-xs text-slate-300">
+              Estado: ejecutando herramientas sobre telemetría…
             </div>
           </div>
         )}
@@ -464,7 +460,9 @@ export function SemanticChatPanel({
         {/* Starter Prompt Chips */}
         <div className="pt-1">
           <div className="font-mono text-[10px] uppercase tracking-wider text-slate-500 mb-2">
-            {hasUserMessages ? "Consultas sugeridas:" : "Explora hallazgos reales del dataset:"}
+            {hasUserMessages
+              ? "Consultas sugeridas:"
+              : "Explora hallazgos reales del dataset:"}
           </div>
           <div className="flex flex-col gap-1.5">
             {STARTER_PROMPTS.map((prompt) => (
@@ -502,10 +500,10 @@ export function SemanticChatPanel({
           <button
             type="submit"
             disabled={isSending || !input.trim()}
-            aria-label="Enviar consulta"
+            aria-label="Enviar mensaje"
             className="h-10 w-10 shrink-0 rounded-xl bg-[#FF441F] hover:bg-[#FF6B4A] disabled:bg-[#161924] disabled:text-slate-500 text-white flex items-center justify-center transition-colors shadow-md shadow-[#FF441F]/20 disabled:shadow-none"
           >
-            <Send className="w-4 h-4" />
+            <ArrowUp className="w-4 h-4" />
           </button>
         </div>
       </form>
