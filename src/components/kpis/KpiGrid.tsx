@@ -31,11 +31,11 @@ function formatCompactColombiaTs(ts: string | undefined): string {
 export function KpiGrid({ kpis, isLoading }: KpiGridProps) {
   if (isLoading && !kpis) {
     return (
-      <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-3">
+      <section className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(240px,1fr))]">
         {Array.from({ length: 5 }).map((_, idx) => (
           <div
             key={idx}
-            className="h-36 rounded-2xl bg-[#10121A] border border-white/[0.08] p-4 animate-pulse flex flex-col justify-between"
+            className="h-40 rounded-2xl bg-[#10121A] border border-white/[0.08] p-5 animate-pulse flex flex-col justify-between"
           >
             <div className="h-3.5 w-32 rounded bg-white/10" />
             <div className="h-8 w-24 rounded bg-white/10" />
@@ -59,11 +59,11 @@ export function KpiGrid({ kpis, isLoading }: KpiGridProps) {
   return (
     <section
       aria-label="Indicadores Clave de Disponibilidad"
-      className="space-y-2"
+      className="space-y-2.5"
     >
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-3">
+      <div className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(240px,1fr))]">
         {/* 1. Disponibilidad Relativa vs Curva Esperada */}
-        <div className="relative overflow-hidden rounded-2xl bg-[#10121A] border border-white/[0.08] hover:border-[#00E599]/35 p-4 flex flex-col justify-between transition-colors">
+        <div className="relative overflow-hidden rounded-2xl bg-[#10121A] border border-white/[0.08] hover:border-[#00E599]/35 p-5 flex flex-col justify-between transition-colors">
           <div className="flex items-start justify-between gap-2">
             <span className="text-xs font-medium text-slate-300 leading-snug">
               Disponibilidad Relativa vs Curva Esperada
@@ -101,7 +101,7 @@ export function KpiGrid({ kpis, isLoading }: KpiGridProps) {
         </div>
 
         {/* 2. Valor máx. métrica tiendas visibles */}
-        <div className="relative overflow-hidden rounded-2xl bg-[#10121A] border border-white/[0.08] hover:border-[#FF441F]/35 p-4 flex flex-col justify-between transition-colors">
+        <div className="relative overflow-hidden rounded-2xl bg-[#10121A] border border-white/[0.08] hover:border-[#FF441F]/35 p-5 flex flex-col justify-between transition-colors">
           <div className="flex items-start justify-between gap-2">
             <span className="text-xs font-medium text-slate-300 leading-snug">
               Valor máx. métrica tiendas visibles
@@ -126,7 +126,7 @@ export function KpiGrid({ kpis, isLoading }: KpiGridProps) {
         </div>
 
         {/* 3. Promedio Activo & Mínimo Operativo */}
-        <div className="relative overflow-hidden rounded-2xl bg-[#10121A] border border-white/[0.08] hover:border-sky-400/35 p-4 flex flex-col justify-between transition-colors">
+        <div className="relative overflow-hidden rounded-2xl bg-[#10121A] border border-white/[0.08] hover:border-sky-400/35 p-5 flex flex-col justify-between transition-colors">
           <div className="flex items-start justify-between gap-2">
             <span className="text-xs font-medium text-slate-300 leading-snug">
               Promedio & Mínimo Operativo
@@ -167,7 +167,7 @@ export function KpiGrid({ kpis, isLoading }: KpiGridProps) {
         </div>
 
         {/* 4. Caídas Anómalas Detectadas */}
-        <div className="relative overflow-hidden rounded-2xl bg-[#10121A] border border-white/[0.08] hover:border-[#FF3B5C]/40 p-4 flex flex-col justify-between transition-colors">
+        <div className="relative overflow-hidden rounded-2xl bg-[#10121A] border border-white/[0.08] hover:border-[#FF3B5C]/40 p-5 flex flex-col justify-between transition-colors">
           <div className="flex items-start justify-between gap-2">
             <span className="text-xs font-medium text-slate-300 leading-snug">
               Caídas Anómalas Detectadas
@@ -200,7 +200,7 @@ export function KpiGrid({ kpis, isLoading }: KpiGridProps) {
         </div>
 
         {/* 5. Cobertura de Telemetría Activa */}
-        <div className="relative overflow-hidden rounded-2xl bg-[#10121A] border border-white/[0.08] hover:border-white/20 p-4 flex flex-col justify-between transition-colors sm:col-span-2 xl:col-span-1">
+        <div className="relative overflow-hidden rounded-2xl bg-[#10121A] border border-white/[0.08] hover:border-white/20 p-5 flex flex-col justify-between transition-colors">
           <div className="flex items-start justify-between gap-2">
             <span className="text-xs font-medium text-slate-300 leading-snug">
               Cobertura de Telemetría Activa

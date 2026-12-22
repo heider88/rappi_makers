@@ -208,9 +208,9 @@ export function SecondaryCharts({
     activeStartDate && activeStartDate === activeEndDate ? activeStartDate : null;
 
   return (
-    <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+    <section className="grid gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))]">
       {/* 1. Perfil Diurno Operativo */}
-      <div className="rounded-2xl bg-[#10121A] border border-white/[0.08] p-4 sm:p-5 shadow-xl shadow-black/30 flex flex-col justify-between">
+      <div className="rounded-2xl bg-[#10121A] border border-white/[0.08] p-5 sm:p-6 shadow-xl shadow-black/30 flex flex-col justify-between">
         <div>
           <div className="flex items-center justify-between gap-2">
             <h3 className="font-display text-sm sm:text-base font-bold text-white flex items-center gap-2">
@@ -241,7 +241,7 @@ export function SecondaryCharts({
           </div>
         </div>
 
-        <div className="h-[260px] w-full mt-1">
+        <div className="h-[310px] w-full mt-2">
           {orderedActiveDiurnal.length === 0 ? (
             <div className="h-full w-full rounded-xl bg-[#161924]/40 flex items-center justify-center font-mono text-xs text-slate-500">
               Cargando perfil diurno…
@@ -278,14 +278,18 @@ export function SecondaryCharts({
                 <YAxis
                   stroke="#64748B"
                   tickFormatter={(v: number) =>
-                    v >= 1000 ? `${(v / 1000).toFixed(v % 1000 === 0 ? 0 : 1)}k` : `${v}`
+                    v >= 1_000_000
+                      ? `${(v / 1_000_000).toFixed(1)}M`
+                      : v >= 1000
+                        ? `${Math.round(v / 1000)}k`
+                        : `${v}`
                   }
                   tick={{
                     fill: "#94A3B8",
                     fontSize: 10,
                     fontFamily: "var(--font-mono), monospace",
                   }}
-                  width={42}
+                  width={48}
                   axisLine={false}
                   tickLine={false}
                 />
@@ -320,7 +324,7 @@ export function SecondaryCharts({
       </div>
 
       {/* 2. Desempeño y Disponibilidad por Día */}
-      <div className="rounded-2xl bg-[#10121A] border border-white/[0.08] p-4 sm:p-5 shadow-xl shadow-black/30 flex flex-col justify-between">
+      <div className="rounded-2xl bg-[#10121A] border border-white/[0.08] p-5 sm:p-6 shadow-xl shadow-black/30 flex flex-col justify-between">
         <div>
           <div className="flex items-center justify-between gap-2 flex-wrap">
             <h3 className="font-display text-sm sm:text-base font-bold text-white flex items-center gap-2">
@@ -358,7 +362,7 @@ export function SecondaryCharts({
           </div>
         </div>
 
-        <div className="h-[260px] w-full mt-1">
+        <div className="h-[310px] w-full mt-2">
           {dailyChartData.length === 0 ? (
             <div className="h-full w-full rounded-xl bg-[#161924]/40 flex items-center justify-center font-mono text-xs text-slate-500">
               Cargando resumen diario…

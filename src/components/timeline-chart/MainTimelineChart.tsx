@@ -157,7 +157,7 @@ export function MainTimelineChart({
   return (
     <section
       id="main-timeline-chart"
-      className="rounded-2xl bg-[#10121A] border border-white/[0.08] p-4 sm:p-5 shadow-xl shadow-black/30 scroll-mt-20"
+      className="rounded-2xl bg-[#10121A] border border-white/[0.08] p-5 sm:p-6 shadow-xl shadow-black/30 scroll-mt-20"
     >
       {/* Header & Controls */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-4">
@@ -240,7 +240,7 @@ export function MainTimelineChart({
       </div>
 
       {/* Chart Area */}
-      <div className="h-[360px] w-full">
+      <div className="h-[410px] sm:h-[440px] w-full">
         {isLoading && timeSeries.length === 0 ? (
           <div className="h-full w-full rounded-xl bg-[#161924]/50 animate-pulse flex items-center justify-center font-mono text-xs text-slate-400">
             Cargando serie temporal de telemetría…
@@ -283,14 +283,18 @@ export function MainTimelineChart({
                 <YAxis
                   stroke="#64748B"
                   tickFormatter={(val: number) =>
-                    val >= 1000 ? `${(val / 1000).toFixed(val % 1000 === 0 ? 0 : 1)}k` : `${val}`
+                    val >= 1_000_000
+                      ? `${(val / 1_000_000).toFixed(1)}M`
+                      : val >= 1000
+                        ? `${Math.round(val / 1000)}k`
+                        : `${val}`
                   }
                   tick={{
                     fill: "#94A3B8",
                     fontSize: 11,
                     fontFamily: "var(--font-mono), monospace",
                   }}
-                  width={46}
+                  width={54}
                   axisLine={false}
                   tickLine={false}
                 />

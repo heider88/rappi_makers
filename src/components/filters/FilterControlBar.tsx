@@ -121,7 +121,7 @@ export function FilterControlBar({
   };
 
   return (
-    <section className="rounded-2xl bg-[#10121A] border border-white/[0.08] p-4 space-y-3.5 shadow-xl shadow-black/30">
+    <section className="rounded-2xl bg-[#10121A] border border-white/[0.08] p-5 space-y-4 shadow-xl shadow-black/30">
       {/* Quick Investigation Scenario Presets */}
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/[0.06]">
         <div className="flex flex-wrap items-center gap-2">
@@ -242,7 +242,7 @@ export function FilterControlBar({
       </div>
 
       {/* Filter Controls Grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+      <div className="grid gap-3.5 [grid-template-columns:repeat(auto-fit,minmax(170px,1fr))]">
         {/* Start Date */}
         <label className="flex flex-col gap-1">
           <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400 flex items-center gap-1">

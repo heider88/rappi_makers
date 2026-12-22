@@ -49,6 +49,7 @@ export default function ObservatoryPage() {
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [isArchModalOpen, setIsArchModalOpen] = useState<boolean>(false);
+  const [isChatCollapsed, setIsChatCollapsed] = useState<boolean>(false);
   const [externalPrompt, setExternalPrompt] =
     useState<ExternalPromptTrigger | null>(null);
   const [reloadNonce, setReloadNonce] = useState<number>(0);
@@ -179,6 +180,7 @@ export default function ObservatoryPage() {
   const handleAskAiAboutIncident = useCallback(
     (inc: AvailabilityIncidentRecord) => {
       const prompt = `Analiza la caída anómala ${inc.id} del ${inc.dayOfWeek} ${inc.date} (${inc.startColombia} a ${inc.endColombia} COT), donde el valor de la métrica de tiendas visibles cayó hasta ${inc.troughVisibleStores} (-${inc.maxDropVsBaselinePct.toFixed(1)}% vs línea base). ¿Cuánto bajó el valor de la métrica, cuánto duró y cómo fue su recuperación?`;
+      setIsChatCollapsed(false);
       setExternalPrompt({
         id: Date.now(),
         prompt,
@@ -196,14 +198,22 @@ export default function ObservatoryPage() {
       <HeaderBar
         meta={metrics?.meta}
         isLoading={isLoading}
+        isChatCollapsed={isChatCollapsed}
+        onToggleChatCollapse={() => setIsChatCollapsed((prev) => !prev)}
         onOpenArchitecture={() => setIsArchModalOpen(true)}
         onOpenMobileChat={handleScrollToChat}
       />
 
-      <main className="flex-1 max-w-[1640px] w-full mx-auto px-4 sm:px-6 py-5">
-        <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
-          {/* Left Analytical Control Room (8 cols on xl) */}
-          <div className="xl:col-span-8 space-y-5 min-w-0">
+      <main className="flex-1 w-full max-w-[2400px] mx-auto px-4 sm:px-6 lg:px-8 2xl:px-10 py-6">
+        <div
+          className={`grid grid-cols-1 gap-6 items-start ${
+            isChatCollapsed
+              ? ""
+              : "xl:grid-cols-[minmax(0,1fr)_375px] 2xl:grid-cols-[minmax(0,1fr)_420px]"
+          }`}
+        >
+          {/* Left Analytical Control Room (stretches to full fluid width) */}
+          <div className="space-y-6 min-w-0">
             <FilterControlBar
               filters={filters}
               availableDates={metrics?.meta.dates}
@@ -262,8 +272,8 @@ export default function ObservatoryPage() {
             />
           </div>
 
-          {/* Right Docked Semantic AI Copilot (4 cols on xl) */}
-          <div className="xl:col-span-4 min-w-0">
+          {/* Right Docked Semantic AI Copilot (visible side-by-side by default, collapsible for 100% width) */}
+          <div className={isChatCollapsed ? "xl:hidden min-w-0" : "min-w-0"}>
             <SemanticChatPanel
               activeFilters={filters}
               externalPrompt={externalPrompt}
@@ -272,8 +282,8 @@ export default function ObservatoryPage() {
         </div>
       </main>
 
-      <footer className="border-t border-white/[0.06] bg-[#090A0F]/80 py-3.5 px-4 sm:px-6 mt-6">
-        <div className="max-w-[1640px] mx-auto flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-slate-500">
+      <footer className="border-t border-white/[0.06] bg-[#090A0F]/80 py-3.5 px-4 sm:px-6 lg:px-8 2xl:px-10 mt-6">
+        <div className="w-full max-w-[2400px] mx-auto flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-slate-500">
           <span>
             Rappi Telemetry · AI Store Availability Observatory · Monolito Next.js + Recharts + Gemini Tool Calling
           </span>

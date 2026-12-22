@@ -8,6 +8,8 @@ import { formatInt } from "@/utils/formatters";
 interface HeaderBarProps {
   meta?: CleanAvailabilityDataset["meta"];
   isLoading?: boolean;
+  isChatCollapsed?: boolean;
+  onToggleChatCollapse?: () => void;
   onOpenArchitecture: () => void;
   onOpenMobileChat: () => void;
 }
@@ -15,6 +17,8 @@ interface HeaderBarProps {
 export function HeaderBar({
   meta,
   isLoading,
+  isChatCollapsed,
+  onToggleChatCollapse,
   onOpenArchitecture,
   onOpenMobileChat,
 }: HeaderBarProps) {
@@ -22,7 +26,7 @@ export function HeaderBar({
 
   return (
     <header className="sticky top-0 z-30 border-b border-white/[0.08] bg-[#090A0F]/85 backdrop-blur-xl">
-      <div className="max-w-[1640px] mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <div className="w-full max-w-[2400px] mx-auto px-4 sm:px-6 lg:px-8 2xl:px-10 py-3.5 flex items-center justify-between gap-4">
         {/* Brand Emblem & Title */}
         <div className="flex items-center gap-3 min-w-0">
           <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#FF441F] to-[#D92E0F] shadow-lg shadow-[#FF441F]/25 border border-white/15">
@@ -63,12 +67,27 @@ export function HeaderBar({
           <button
             type="button"
             onClick={onOpenArchitecture}
-            className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-[#161924] hover:bg-[#1D2130] text-slate-200 hover:text-white border border-white/[0.1] hover:border-[#FF441F]/40 text-xs font-medium transition-all"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#161924] hover:bg-[#1D2130] text-slate-200 hover:text-white border border-white/[0.1] hover:border-[#FF441F]/40 text-xs font-medium transition-all"
           >
             <Cpu className="w-3.5 h-3.5 text-[#FF441F]" />
             <span className="hidden sm:inline">Arquitectura & Limpieza</span>
             <span className="sm:hidden">Arquitectura</span>
           </button>
+
+          {onToggleChatCollapse && (
+            <button
+              type="button"
+              onClick={onToggleChatCollapse}
+              className={`hidden xl:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all ${
+                isChatCollapsed
+                  ? "bg-[#FF441F] hover:bg-[#FF6B4A] text-white border-[#FF441F] shadow-md shadow-[#FF441F]/20"
+                  : "bg-[#161924] hover:bg-[#1D2130] text-slate-200 hover:text-white border-white/[0.1]"
+              }`}
+            >
+              <MessageSquareText className="w-3.5 h-3.5" />
+              <span>{isChatCollapsed ? "Mostrar Copiloto IA" : "Ancho Completo"}</span>
+            </button>
+          )}
 
           <button
             type="button"
